@@ -104,8 +104,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ============ about ============ */
 .about{display:grid;gap:22px}
-.about-media{background:var(--accent-soft);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:220px}
-.mono{font-size:44px;font-weight:700;color:var(--accent);letter-spacing:-1px}
+.about-media{background:var(--accent-soft);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:200px}
+.mono{width:92px;height:92px;border-radius:50%;background:#fff;color:var(--accent);font-size:29px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-1px;box-shadow:0 2px 10px rgba(16,29,27,.06)}
 .mono-cap{text-align:center;font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:2px}
 .mono-cap span{font-weight:400;font-size:12px;color:var(--muted)}
 .about-body h2{font-size:22px}
@@ -236,8 +236,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sec-head h2{font-size:29px}
 
   .about{grid-template-columns:.82fr 1.18fr;gap:48px;align-items:center}
-  .about-media{min-height:320px;padding:34px}
-  .mono{font-size:64px}
+  .about-media{min-height:340px;padding:36px}
+  .mono{width:118px;height:118px;font-size:38px}
   .about-body h2{font-size:26px}
   .about-body p{font-size:15.5px}
 
