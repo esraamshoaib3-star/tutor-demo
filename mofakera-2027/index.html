@@ -1768,7 +1768,21 @@ function focusCard(mk, mr){
    لوحتي — لوحة الرؤية: صور محفوظة على الجهاز في IndexedDB
    ========================================================================== */
 
-var BSPANS = [[4,2],[2,1],[2,1],[6,1]];   /* شبكة 6 أعمدة، تتكرر وتغطي الحواف */
+/* شبكة 6 أعمدة: كل صف بيتقفل على 6 بالظبط، فمفيش فراغات ولا حواف ناقصة.
+   الصفوف بتتوزع 2 / 1 / 3 / 2 صور، والصورة الوحيدة بتاخد العرض كله. */
+function boardSpans(n){
+  var plan = [], left = n, cyc = [2,1,3,2], i = 0;
+  while(left > 0){
+    var k = Math.min(cyc[i % cyc.length], left);
+    plan.push(k); left -= k; i++;
+  }
+  var out = [];
+  plan.forEach(function(k){
+    var cols = 6 / k, rows = (k >= 3? 1 : 2);
+    for(var j = 0; j < k; j++) out.push([cols, rows]);
+  });
+  return out;
+}
 var BURL = {};                            /* object URLs في الذاكرة */
 var BDB = null;
 
@@ -1829,8 +1843,8 @@ function boardClear(){
 }
 
 /* ---------- الشاشة ---------- */
-function boardTile(item, i){
-  var sp = BSPANS[i % BSPANS.length];
+function boardTile(item, i, spans){
+  var sp = spans[i] || [6,2];
   var url = BURL[item.id] || '';
   return '<figure class="bt" data-bid="'+item.id+'" style="grid-column:span '+sp[0]+';grid-row:span '+sp[1]+'">'+
     (url? '<img src="'+url+'" alt="" draggable="false">' : '<span class="bt-ph"></span>')+
@@ -1858,7 +1872,8 @@ function viewBoard(){
         '<button class="btn btn-primary" data-act="board-add"><svg class="ic"><use href="#i-plus"/></svg> إضافة أول صورة</button>'+
       '</div>';
   }
-  return head+'<div class="board" id="board">'+ list.map(boardTile).join('') +'</div>';
+  var spans = boardSpans(list.length);
+  return head+'<div class="board" id="board">'+ list.map(function(it, i){ return boardTile(it, i, spans); }).join('') +'</div>';
 }
 
 function boardHydrate(){
