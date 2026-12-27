@@ -1,5 +1,5 @@
 /* مفكرة 2027 — عامل الخدمة: التطبيق يفتح من غير إنترنت */
-var CACHE = 'mofakera-2027-v15';
+var CACHE = 'mofakera-2027-v16';
 var ASSETS = [
   './',
   './index.html',
@@ -37,14 +37,34 @@ self.addEventListener('fetch', function(e){
   var url = new URL(req.url);
   if(url.origin !== location.origin) return;
 
+  /* الصفحة نفسها: بنعرض المحفوظ على طول (سريع)، وبنجيب الجديد في الخلفية.
+     لو الجديد مختلف، بنحفظه وبنقول للتطبيق إن في نسخة جديدة. */
   if(req.mode === 'navigate'){
     e.respondWith(
       caches.match('./index.html').then(function(hit){
-        return hit || fetch(req).then(function(res){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put('./index.html', copy); });
-          return res;
-        }).catch(function(){ return caches.match('./index.html'); });
+        var fresh = fetch(req, { cache:'no-store' }).then(function(res){
+          if(!res || res.status!==200) return;
+          var forText = res.clone();
+          return forText.text().then(function(txt){
+            return caches.open(CACHE).then(function(c){
+              return c.match('./index.html').then(function(old){
+                var same = false;
+                return (old? old.text().then(function(ot){ same = (ot === txt); }) : Promise.resolve())
+                  .then(function(){
+                    if(same) return;
+                    return c.put('./index.html', new Response(txt, { headers: res.headers, status: 200 }));
+                  })
+                  .then(function(){
+                    if(!same) return self.clients.matchAll({ type:'window' }).then(function(list){
+                      list.forEach(function(cl){ cl.postMessage({ type:'update' }); });
+                    });
+                  });
+              });
+            });
+          });
+        }).catch(function(){});
+        if(hit) return hit;
+        return fresh.then(function(){ return caches.match('./index.html'); });
       })
     );
     return;
