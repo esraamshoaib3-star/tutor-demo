@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مفكرة 2027</title>
+<title>Notebook</title>
 <meta name="description" content="مفكرة سنوية عربية: أهداف السنة، الشهور، الأسبوع، اليوم، العادات، والميزانية. كل حاجة على جهازك وتعمل من غير إنترنت.">
 <meta name="theme-color" content="#FAF6EF">
 <meta name="color-scheme" content="light">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مفكرة 2027">
+<meta name="apple-mobile-web-app-title" content="Notebook">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -136,6 +136,7 @@ textarea{resize:vertical}
 }
 .brand{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .brand b{font-family:var(--fd);font-weight:400;font-size:19px;letter-spacing:.2px}
+.brand b.wm{font-family:var(--ff);font-weight:400;font-size:19px;color:var(--accent);letter-spacing:.1px;direction:ltr;unicode-bidi:isolate}
 .brand span{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
 .top-spacer{flex:1}
 .icon-btn{
@@ -158,10 +159,10 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px;display:block}
   border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-.nav-in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
+.nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);height:var(--nav-h)}
 .nav-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  color:var(--muted);font-size:10px;letter-spacing:0;
+  color:var(--muted);font-size:9.5px;letter-spacing:0;padding:0 1px;
 }
 .nav-btn .ic{width:20px;height:20px}
 .nav-btn[aria-current="page"]{color:var(--accent)}
@@ -455,7 +456,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px;display:block}
     border-inline-end:1px solid var(--line);background:#FCF9F3;
     padding:22px 14px;display:flex;flex-direction:column;gap:4px;z-index:25;
   }
-  .side .side-brand{font-family:var(--fd);font-size:24px;margin:0 8px 18px;color:var(--accent)}
+  .side .side-brand{font-family:var(--ff);font-size:24px;margin:0 8px 18px;color:var(--accent);letter-spacing:.1px;direction:ltr;unicode-bidi:isolate}
   .side .side-brand span{display:block;font-family:var(--ff);font-size:11px;color:var(--muted);letter-spacing:.3px;margin-top:2px}
   .side-btn{
     display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;
@@ -592,6 +593,44 @@ button.hint{color:var(--accent);font-size:11.5px}
 
 .cat .cshare{font-style:normal;font-size:10px;color:var(--muted);font-weight:400}
 
+/* ---------- لوحتي ---------- */
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.bh-t b{display:block;font-size:16px;font-weight:600;letter-spacing:.1px}
+.bh-t span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.btn-sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn-sm .ic{width:14px;height:14px}
+
+.board{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:82px;grid-auto-flow:row dense;gap:0;
+  border-radius:14px;overflow:hidden;background:var(--paper-2);
+  box-shadow:var(--shadow);
+}
+.bt{position:relative;margin:0;overflow:hidden;background:var(--paper-2);cursor:pointer}
+.bt img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-select:none;user-select:none}
+.bt-ph{display:block;width:100%;height:100%;background:linear-gradient(120deg,#F2EAD9,#E7DDCD)}
+.bt-ui{position:absolute;top:6px;inset-inline-start:6px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+.bt.on .bt-ui{opacity:1}
+.bt-b{
+  border:0;background:rgba(42,37,33,.72);color:#fff;font-family:var(--ff);
+  font-size:10.5px;line-height:1;padding:6px 8px;border-radius:99px;
+  display:inline-flex;align-items:center;justify-content:center;min-width:24px;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.bt-b .ic{width:12px;height:12px;stroke-width:2.4}
+.bt-x{background:rgba(168,73,47,.86)}
+.bt.on{outline:2px solid var(--accent);outline-offset:-2px}
+
+.board-empty{
+  border:1px dashed var(--line);border-radius:var(--r);background:var(--card);
+  padding:38px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+}
+.be-ic{width:34px;height:34px;color:var(--muted);stroke-width:1.4}
+.board-empty p{font-size:13.5px;color:var(--ink-2);max-width:240px;line-height:1.7}
+@media (min-width:760px){
+  .board{grid-auto-rows:104px}
+}
+
 </style>
 </head>
 <body>
@@ -622,13 +661,14 @@ button.hint{color:var(--accent);font-size:11.5px}
   <symbol id="i-chevdown" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5M4.5 20.5h15"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20.5v-12M7 13.5l5-5 5 5M4.5 3.5h15"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s6.8-6.1 6.8-11a6.8 6.8 0 1 0-13.6 0c0 4.9 6.8 11 6.8 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7 8.7 8.7 0 1 0 20.3 14.6z"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4s5.6 6 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 9.4 12 3.4 12 3.4z"/></symbol>
 </svg>
 
 <header class="top">
   <div class="top-in">
-    <div class="brand"><b>مفكرة 2027</b><span>سنة واحدة، اتجاه واحد</span></div>
+    <div class="brand"><b class="wm">Notebook</b><span>سنة واحدة، اتجاه واحد</span></div>
     <div class="top-spacer"></div>
     <button class="icon-btn" data-act="sheet" data-s="settings" aria-label="الإعدادات والنسخ">
       <svg class="ic"><use href="#i-gear"/></svg>
@@ -748,7 +788,7 @@ window.PLANNER_DATA = {
     ]
   },
 
-  version: '1.0.0'
+  version: '1.1.0'
 };
 
 </script>
@@ -808,6 +848,7 @@ function blank(){
     quarters:{}, months:{}, weeks:{}, days:{},
     habits:[], routines:{ morning:[], evening:[] },
     ramadan:{ days:{}, quran:{ mode:'pages' }, sadaqah:[] },
+    board: [],
     settings:{ cycleOn:false }
   };
   D.defaults.habits.forEach(function(n){ st.habits.push({id:uid('h'), name:n}); });
@@ -848,6 +889,7 @@ function normalize(s){
   s.ramadan.days = s.ramadan.days || {};
   s.ramadan.quran = s.ramadan.quran || { mode:'pages' };
   s.ramadan.sadaqah = Array.isArray(s.ramadan.sadaqah)? s.ramadan.sadaqah : [];
+  s.board = Array.isArray(s.board)? s.board.filter(function(x){ return x && x.id; }) : [];
   s.settings = s.settings || { cycleOn:false };
   s.v = 1;
   return s;
@@ -1001,7 +1043,8 @@ function navItems(){
     { v:'week',   label:'الأسبوع', icon:'cols' },
     { v:'day',    label:'اليوم',   icon:'sun' },
     { v:'habits', label:'العادات', icon:'flame' },
-    { v:'ramadan', label:'رمضان', icon:'moon' }
+    { v:'ramadan', label:'رمضان', icon:'moon' },
+    { v:'board',  label:'لوحتي',  icon:'pin' }
   ];
 }
 
@@ -1024,10 +1067,12 @@ function render(opts){
   if(ui.view==='day')    html = viewDay();
   if(ui.view==='habits') html = viewHabits();
   if(ui.view==='ramadan') html = viewRamadan();
+  if(ui.view==='board')  html = viewBoard();
   $('#view').innerHTML = '<div class="view">'+html+'</div>';
   $('#nav').innerHTML = navHTML();
   var side = $('#side'); if(side) side.innerHTML = sideHTML();
   $('#sheet').innerHTML = ui.sheet? sheetHTML() : '';
+  if(ui.view==='board') boardHydrate();
   if(ui.focus){
     var el = document.querySelector('[data-path="'+ui.focus+'"]');
     if(el){ el.focus(); if(el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); }
@@ -1037,7 +1082,8 @@ function render(opts){
 }
 
 function navHTML(){
-  return '<div class="nav-in">'+navItems().map(function(n){
+  var items = navItems();
+  return '<div class="nav-in" style="grid-template-columns:repeat('+items.length+',1fr)">'+items.map(function(n){
     return '<button class="nav-btn" data-act="view" data-v="'+n.v+'"'+(ui.view===n.v?' aria-current="page"':'')+'>'+
       '<svg class="ic"><use href="#i-'+n.icon+'"/></svg><span>'+n.label+'</span></button>';
   }).join('')+'</div>';
@@ -1047,7 +1093,7 @@ function sideHTML(){
     return '<button class="side-btn" data-act="view" data-v="'+n.v+'"'+(ui.view===n.v?' aria-current="page"':'')+'>'+
       '<svg class="ic ic-sm"><use href="#i-'+n.icon+'"/></svg><span>'+n.label+'</span></button>';
   }).join('');
-  return '<div class="side-brand">مفكرة '+Y+'<span>خططي لسنة كاملة</span></div>'+items+
+  return '<div class="side-brand">Notebook<span>خططي لسنة كاملة</span></div>'+items+
     '<button class="side-btn" data-act="sheet" data-s="settings" style="margin-top:auto">'+
     '<svg class="ic ic-sm"><use href="#i-gear"/></svg><span>الإعدادات والنسخ</span></button>'+
     '<div class="side-foot">بياناتك محفوظة على جهازك بس.<br>مفيش حساب ومفيش إنترنت.</div>';
@@ -1252,10 +1298,14 @@ function handleAction(act, ds, el){
 
   /* النسخ الاحتياطي */
   if(act==='export'){ exportData(); return; }
+  if(act==='board-add'){ var bf = $('#board-file'); if(bf) bf.click(); return; }
+  if(act==='board-del'){ boardRemove(ds.id); return; }
+  if(act==='board-up'){ boardMove(ds.id,-1); return; }
+  if(act==='board-down'){ boardMove(ds.id,1); return; }
   if(act==='import'){ var f = $('#imp-file'); if(f) f.click(); return; }
   if(act==='wipe'){
     if(!confirm('هتمسحي كل حاجة في المفكرة نهائي. متأكدة؟')) return;
-    state = blank(); save(); ui.sheet=null; render({top:true}); toast('بدأنا من جديد'); return;
+    state = blank(); save(); boardReset(); ui.sheet=null; render({top:true}); toast('بدأنا من جديد'); return;
   }
   if(act==='gratitude-all'){ ui.sheet='gratitude'; render(); return; }
   if(act==='install'){
@@ -1295,39 +1345,73 @@ function updateBudget(){
 /* ---------- تصدير / استيراد ---------- */
 function exportData(){
   var name = 'mofakera-'+Y+'-'+ymd(new Date())+'.json';
-  var blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
-  /* آيفون من الشاشة الرئيسية: التنزيل مش مضمون، بنشارك الملف بدله */
-  var iosStandalone = (window.navigator.standalone === true) ||
-    (navigator.userAgent && /iPhone|iPad|iPod/.test(navigator.userAgent) &&
-     window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  if(iosStandalone && typeof File!=='undefined' && navigator.canShare){
-    try{
-      var f = new File([blob], name, {type:'application/json'});
-      if(navigator.canShare({files:[f]})){
-        navigator.share({files:[f], title:'نسخة المفكرة'}).then(function(){
-          toast('اتعمل ملف النسخة الاحتياطية');
-        }).catch(function(){});
-        return;
-      }
-    }catch(e){}
-  }
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  toast('اتنزل ملف النسخة الاحتياطية');
+  toast('بجهّز النسخة…');
+  var payload = JSON.parse(JSON.stringify(state));
+  var imgs = {};
+  var jobs = (state.board||[]).map(function(it){
+    return boardGet(it.id).then(function(r){ return r && r.blob? { id:it.id, blob:r.blob } : null; }).catch(function(){ return null; });
+  });
+  Promise.all(jobs).then(function(rows){
+    rows = rows.filter(Boolean);
+    return Promise.all(rows.map(function(row){
+      return new Promise(function(res){
+        var fr = new FileReader();
+        fr.onload = function(){ imgs[row.id] = String(fr.result); res(true); };
+        fr.onerror = function(){ res(false); };
+        fr.readAsDataURL(row.blob);
+      });
+    }));
+  }).then(function(){
+    payload.boardImages = imgs;
+    var json = JSON.stringify(payload);
+    var blob = new Blob([json], {type:'application/json'});
+    var mb = Math.round(blob.size/1024/102.4)/10;
+    /* آيفون من الشاشة الرئيسية: التنزيل مش مضمون، بنشارك الملف بدله */
+    var iosStandalone = (window.navigator.standalone === true) ||
+      (navigator.userAgent && /iPhone|iPad|iPod/.test(navigator.userAgent) &&
+       window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if(iosStandalone && typeof File!=='undefined' && navigator.canShare){
+      try{
+        var f = new File([blob], name, {type:'application/json'});
+        if(navigator.canShare({files:[f]})){
+          navigator.share({files:[f], title:'نسخة المفكرة'}).then(function(){
+            toast('اتعملت النسخة — '+mb+' ميجا');
+          }).catch(function(){});
+          return;
+        }
+      }catch(e){}
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('اتنزلت النسخة — '+mb+' ميجا');
+  }).catch(function(){
+    toast('مش قادرة أجهّز النسخة — جرّبي تاني');
+  });
 }
 function importFile(file){
   var rd = new FileReader();
   rd.onload = function(){
+    var data;
     try{
-      var data = JSON.parse(String(rd.result));
+      data = JSON.parse(String(rd.result));
       if(!data || typeof data!=='object' || !data.year) throw new Error('bad');
-      if(!confirm('هيتم استبدال البيانات الحالية بالنسخة اللي في الملف. نكمل؟')) return;
-      state = normalize(data);
-      save(); ui.sheet=null; render({top:true}); toast('رجعت البيانات');
-    }catch(err){ toast('الملف مش نسخة احتياطية صحيحة'); }
+    }catch(err){ toast('الملف مش نسخة احتياطية صحيحة'); return; }
+    if(!confirm('هيتم استبدال البيانات الحالية بالنسخة اللي في الملف. نكمل؟')) return;
+    var map = data.boardImages || {};
+    state = normalize(data);
+    state.board = (state.board||[]).filter(function(x){ return map[x.id]; });
+    Object.keys(BURL).forEach(function(k){ try{ URL.revokeObjectURL(BURL[k]); }catch(e){} });
+    BURL = {};
+    boardClear().then(function(){ return boardImportMap(map); }).then(function(){
+      save(); ui.sheet=null; render({top:true});
+      toast('رجعت البيانات'+(state.board.length? ' وصور اللوح':''));
+    }).catch(function(){
+      save(); ui.sheet=null; render({top:true});
+      toast('رجعت البيانات، بس صور اللوح مش رجعت');
+    });
   };
   rd.readAsText(file);
 }
@@ -1678,6 +1762,260 @@ function focusCard(mk, mr){
     '<span class="field"><span style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">أهداف الشهر</span></span>'+
     goals+
   '</section>';
+}
+
+/* ==========================================================================
+   لوحتي — لوحة الرؤية: صور محفوظة على الجهاز في IndexedDB
+   ========================================================================== */
+
+var BSPANS = [[4,2],[2,1],[2,1],[6,1]];   /* شبكة 6 أعمدة، تتكرر وتغطي الحواف */
+var BURL = {};                            /* object URLs في الذاكرة */
+var BDB = null;
+
+function boardDB(){
+  return new Promise(function(res, rej){
+    if(BDB) return res(BDB);
+    if(!window.indexedDB) return rej(new Error('no-idb'));
+    var r = indexedDB.open('mofakera-board', 1);
+    r.onupgradeneeded = function(){
+      var db = r.result;
+      if(!db.objectStoreNames.contains('imgs')) db.createObjectStore('imgs', { keyPath:'id' });
+    };
+    r.onsuccess = function(){ BDB = r.result; res(BDB); };
+    r.onerror = function(){ rej(r.error); };
+    r.onblocked = function(){ rej(new Error('blocked')); };
+  });
+}
+function boardPut(rec){
+  return boardDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('imgs','readwrite');
+      tx.objectStore('imgs').put(rec);
+      tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+      tx.onabort = function(){ rej(tx.error); };
+    });
+  });
+}
+function boardGet(id){
+  return boardDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('imgs','readonly');
+      var rq = tx.objectStore('imgs').get(id);
+      rq.onsuccess = function(){ res(rq.result || null); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function boardDel(id){
+  return boardDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('imgs','readwrite');
+      tx.objectStore('imgs').delete(id);
+      tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+function boardClear(){
+  return boardDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction('imgs','readwrite');
+      tx.objectStore('imgs').clear();
+      tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+
+/* ---------- الشاشة ---------- */
+function boardTile(item, i){
+  var sp = BSPANS[i % BSPANS.length];
+  var url = BURL[item.id] || '';
+  return '<figure class="bt" data-bid="'+item.id+'" style="grid-column:span '+sp[0]+';grid-row:span '+sp[1]+'">'+
+    (url? '<img src="'+url+'" alt="" draggable="false">' : '<span class="bt-ph"></span>')+
+    '<div class="bt-ui">'+
+      '<button class="bt-b" data-act="board-up" data-id="'+item.id+'" aria-label="قدّم الصورة">قدّم</button>'+
+      '<button class="bt-b" data-act="board-down" data-id="'+item.id+'" aria-label="أخّر الصورة">أخّر</button>'+
+      '<button class="bt-b bt-x" data-act="board-del" data-id="'+item.id+'" aria-label="امسحي الصورة"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>'+
+    '</div>'+
+  '</figure>';
+}
+
+function viewBoard(){
+  var list = (state.board || []);
+  var head = '<div class="board-head">'+
+      '<div class="bh-t"><b>لوحتي</b><span>'+(list.length? list.length+' صورة على اللوح' : 'الصور اللي بتحبي توصليلها')+'</span></div>'+
+      (list.length? '<button class="btn btn-sm" data-act="board-add"><svg class="ic"><use href="#i-plus"/></svg> إضافة</button>' : '')+
+    '</div>'+
+    '<input type="file" id="board-file" accept="image/*" multiple hidden>';
+
+  if(!list.length){
+    return head+
+      '<div class="board-empty">'+
+        '<svg class="ic be-ic" aria-hidden="true"><use href="#i-pin"/></svg>'+
+        '<p>لسه مفيش صور. اضغطي الزرار وحطي أول صورة بتحبي توصليلها.</p>'+
+        '<button class="btn btn-primary" data-act="board-add"><svg class="ic"><use href="#i-plus"/></svg> إضافة أول صورة</button>'+
+      '</div>';
+  }
+  return head+'<div class="board" id="board">'+ list.map(boardTile).join('') +'</div>';
+}
+
+function boardHydrate(){
+  var tiles = document.querySelectorAll('.bt[data-bid]');
+  Array.prototype.forEach.call(tiles, function(t){
+    var id = t.getAttribute('data-bid');
+    if(BURL[id]){
+      var im0 = t.querySelector('img');
+      if(im0){ im0.src = BURL[id]; return; }
+      t.insertAdjacentHTML('afterbegin','<img src="'+BURL[id]+'" alt="" draggable="false">');
+      return;
+    }
+    boardGet(id).then(function(rec){
+      if(!rec || !rec.blob) return;
+      BURL[id] = URL.createObjectURL(rec.blob);
+      var im = t.querySelector('img');
+      if(im){ im.src = BURL[id]; }
+      else { t.insertAdjacentHTML('afterbegin','<img src="'+BURL[id]+'" alt="" draggable="false">'); }
+      var ph = t.querySelector('.bt-ph'); if(ph) ph.remove();
+    }).catch(function(){});
+  });
+}
+
+/* ---------- إضافة صور ---------- */
+function boardLoadImg(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function(){ URL.revokeObjectURL(url); res(im); };
+    im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.src = url;
+  });
+}
+
+function boardImport(file){
+  return boardLoadImg(file).then(function(im){
+    var MAX = 1200;
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    if(!w || !h) throw new Error('size');
+    var sc = Math.min(1, MAX/Math.max(w,h));
+    var cw = Math.max(1, Math.round(w*sc)), ch = Math.max(1, Math.round(h*sc));
+    var cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    var cx = cv.getContext('2d');
+    cx.fillStyle = '#FFFDF9'; cx.fillRect(0,0,cw,ch);
+    cx.drawImage(im, 0, 0, cw, ch);
+    return new Promise(function(res, rej){
+      cv.toBlob(function(b){ b? res(b) : rej(new Error('encode')); }, 'image/jpeg', 0.82);
+    });
+  }).then(function(blob){
+    var id = uid('b');
+    return boardPut({ id:id, blob:blob, w:0, h:0, t:Date.now() }).then(function(){
+      state.board = state.board || [];
+      state.board.push({ id:id });
+      BURL[id] = URL.createObjectURL(blob);
+    });
+  });
+}
+
+function boardAddFiles(files){
+  var arr = Array.prototype.slice.call(files||[]).filter(function(f){ return /^image\//.test(f.type||''); });
+  if(!arr.length) return;
+  toast('بضيف الصور…');
+  var ok = 0, quota = false;
+  var chain = Promise.resolve();
+  arr.forEach(function(f){
+    chain = chain.then(function(){
+      if(quota) return;
+      return boardImport(f).then(function(){ ok++; }).catch(function(err){
+        var n = (err && (err.name||'')) + '';
+        if(/Quota/i.test(n) || /quota/i.test(String(err && err.message))) quota = true;
+        else throw err;
+      });
+    });
+  });
+  chain.then(function(){
+    save(); render();
+    if(quota) toast('مساحة الجهاز مليانة — امسحي صورة قديمة وجرّبي تاني');
+    else if(ok) toast('اتضافت '+ok+' صورة على اللوح');
+    else toast('الصور دي مش مقروءة — جرّبي صور تانية');
+  }).catch(function(){
+    save(); render();
+    toast('حصلت مشكلة في إضافة الصور — جرّبي تاني');
+  });
+}
+
+function boardMove(id, dir){
+  var list = state.board || [];
+  var i = list.findIndex(function(x){ return x.id===id; });
+  var j = i + dir;
+  if(i<0 || j<0 || j>=list.length) return;
+  var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+  save(); render();
+}
+
+function boardRemove(id){
+  state.board = (state.board||[]).filter(function(x){ return x.id!==id; });
+  if(BURL[id]){ URL.revokeObjectURL(BURL[id]); delete BURL[id]; }
+  save(); render();
+  boardDel(id).catch(function(){});
+  toast('اتشالت من اللوح');
+}
+
+/* ---------- الضغط على الصورة يفتح أزرارها ---------- */
+document.addEventListener('click', function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest('[data-act]')) return;
+  var t = e.target.closest('.bt');
+  var open = document.querySelectorAll('.bt.on');
+  Array.prototype.forEach.call(open, function(x){ if(x!==t) x.classList.remove('on'); });
+  if(t) t.classList.toggle('on');
+});
+
+/* ---------- الملفات الجاية من زر الإضافة ---------- */
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='board-file' && e.target.files && e.target.files.length){
+    var files = e.target.files;
+    boardAddFiles(files);
+    e.target.value = '';
+  }
+});
+
+/* ---------- للتصدير والاستيراد ---------- */
+function boardExportMap(){
+  var ids = (state.board||[]).map(function(x){ return x.id; });
+  if(!ids.length) return Promise.resolve({});
+  return Promise.all(ids.map(function(id){
+    return boardGet(id).then(function(r){ return r && r.blob? [id, r.blob] : null; }).catch(function(){ return null; });
+  })).then(function(pairs){
+    var map = {};
+    var jobs = pairs.filter(Boolean).map(function(p){
+      return new Promise(function(res){
+        var fr = new FileReader();
+        fr.onload = function(){ map[p[0]] = String(fr.result); res(true); };
+        fr.onerror = function(){ res(false); };
+        fr.readAsDataURL(p[1]);
+      });
+    });
+    return Promise.all(jobs).then(function(){ return map; });
+  });
+}
+
+function boardImportMap(map){
+  if(!map || typeof map!=='object') return Promise.resolve(0);
+  var ids = Object.keys(map);
+  var jobs = ids.map(function(id){
+    return fetch(map[id]).then(function(r){ return r.blob(); }).then(function(blob){
+      return boardPut({ id:id, blob:blob, w:0, h:0, t:Date.now() });
+    }).catch(function(){ return false; });
+  });
+  return Promise.all(jobs).then(function(){ return ids.length; });
+}
+
+function boardReset(){
+  Object.keys(BURL).forEach(function(k){ try{ URL.revokeObjectURL(BURL[k]); }catch(e){} });
+  BURL = {};
+  boardClear().catch(function(){});
 }
 
 /* ---------- الأسبوع ---------- */
@@ -2220,7 +2558,7 @@ function settingsSheet(){
     '<div class="sheet-row"><div><div class="lbl" style="color:var(--warn)">مسح كل البيانات</div><div class="desc">مش هينفع نرجّعها</div></div>'+
       '<button class="btn btn-danger" data-act="wipe">مسح</button></div>'+
 
-    '<p class="fine">مفكرة '+Y+' — إصدار '+D.version+'.<br>البيانات محفوظة في المتصفح على جهازك بس. لو غيّرتي الموبايل، استخدمي تصدير قبلها واستيراد بعده.</p>'+
+    '<p class="fine">Notebook — إصدار '+D.version+'.<br>البيانات محفوظة في المتصفح على جهازك بس. لو غيّرتي الموبايل، استخدمي تصدير قبلها واستيراد بعده.</p>'+
     '<button class="btn btn-primary btn-full" data-act="close-sheet">تمام</button>'+
     '<input type="file" id="imp-file" accept="application/json,.json" hidden>'
   );
