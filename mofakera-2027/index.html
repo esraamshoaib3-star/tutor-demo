@@ -570,6 +570,28 @@ button.hint{color:var(--accent);font-size:11.5px}
 .ios-hint button{margin-inline-start:auto;flex:0 0 auto;border:0;background:none;padding:2px;color:#8C8271;cursor:pointer;line-height:0}
 .ios-hint button .ic{width:15px;height:15px;margin:0;color:#8C8271;stroke:#8C8271}
 
+/* ---------- مؤشر السنة ---------- */
+.yp{margin-top:14px}
+.yp-bar{height:6px;border-radius:99px;background:rgba(47,93,80,.10);overflow:hidden}
+.yp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2F5D50,#7C9C88);transition:width .3s ease}
+.yp-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* ---------- أهم 3 أولويات ---------- */
+.pri{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.pri:last-child{margin-bottom:0}
+.pri b{width:21px;height:21px;flex:0 0 auto;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:11.5px;font-weight:600;display:grid;place-items:center}
+
+/* ---------- عجلة الحياة ---------- */
+.radar{display:block;width:152px;height:152px;margin:0 auto 10px}
+.wrow{display:grid;grid-template-columns:1fr 88px 20px;align-items:center;gap:8px;
+  font-size:11.5px;color:var(--ink-2);margin-bottom:5px}
+.wrow:last-child{margin-bottom:0}
+.wrow b{font-size:12px;color:var(--accent);text-align:center;font-weight:600}
+.wrow input[type=range]{width:100%;height:22px;accent-color:#2F5D50;background:transparent}
+
+.cat .cshare{font-style:normal;font-size:10px;color:var(--muted);font-weight:400}
+
 </style>
 </head>
 <body>
@@ -648,6 +670,18 @@ window.PLANNER_DATA = {
     { id:'q2', name:'الربع التاني', months:'أبريل – يونيو',   from:4,  to:6  },
     { id:'q3', name:'الربع التالت', months:'يوليو – سبتمبر',  from:7,  to:9  },
     { id:'q4', name:'الربع الرابع', months:'أكتوبر – ديسمبر', from:10, to:12 }
+  ],
+
+  /* عجلة الحياة — 8 مجالات بتتقيّم من 1 لـ 10 */
+  wheel: [
+    { id:'body',   name:'الصحة والجسم' },
+    { id:'money',  name:'الفلوس والعمل' },
+    { id:'growth', name:'التطور والتعلم' },
+    { id:'family', name:'العيلة والعلاقات' },
+    { id:'heart',  name:'الروحانيات والسكينة' },
+    { id:'fun',    name:'الراحة والونس' },
+    { id:'home',   name:'البيت والنظام' },
+    { id:'friends',name:'الصحاب والدايرة' }
   ],
 
   /* فئات المصاريف */
@@ -770,7 +804,7 @@ var YEAR_LAST  = new Date(Y,11,31);
 function blank(){
   var st = {
     v:1, created:Date.now(),
-    year:{ word:'', goal:'', goals:[] },
+    year:{ word:'', goal:'', goals:[], top3:[{t:''},{t:''},{t:''}], wheel:{} },
     quarters:{}, months:{}, weeks:{}, days:{},
     habits:[], routines:{ morning:[], evening:[] },
     ramadan:{ days:{}, quran:{ mode:'pages' }, sadaqah:[] },
@@ -798,6 +832,10 @@ function normalize(s){
   s.year.goals = Array.isArray(s.year.goals)? s.year.goals : [];
   s.year.word = s.year.word || '';
   s.year.goal = s.year.goal || '';
+  s.year.top3 = Array.isArray(s.year.top3)? s.year.top3 : [];
+  while(s.year.top3.length < 3) s.year.top3.push({ t:'' });
+  s.year.wheel = s.year.wheel || {};
+  D.wheel.forEach(function(a){ if(typeof s.year.wheel[a.id] !== 'number') s.year.wheel[a.id] = 5; });
   s.quarters = s.quarters || {};
   s.months = s.months || {};
   s.weeks = s.weeks || {};
@@ -858,10 +896,13 @@ function dayRec(k, make){
 }
 function day(k){ return dayRec(k,false) || { top3:[], sched:[], habits:{}, routine:{morning:{},evening:{}}, well:{}, cycle:false, note:'', grat:'' }; }
 function monthRec(k){
-  if(!state.months[k]) state.months[k] = { income:[], expenses:[], review:{} };
+  if(!state.months[k]) state.months[k] = { income:[], expenses:[], review:{}, focus:'', goals:[] };
   var m = state.months[k];
   m.income = m.income||[]; m.expenses = m.expenses||[];
   m.review = m.review||{};
+  m.focus = m.focus||'';
+  m.goals = Array.isArray(m.goals)? m.goals : [];
+  while(m.goals.length < 3) m.goals.push('');
   return m;
 }
 function weekRec(k){
@@ -1020,6 +1061,7 @@ document.addEventListener('input', function(e){
   sp(p, t.value);
   saveSoon();
   if(p.indexOf('.review')>-1 || p.indexOf('.income')>-1 || p.indexOf('.expenses')>-1) updateBudget();
+  if(p.indexOf('year.wheel')===0) wheelLive();
 });
 document.addEventListener('change', function(e){
   var t = e.target;
@@ -1327,6 +1369,7 @@ function viewYear(){
   '<section class="hero">'+
     '<div class="hero-year">'+Y+'</div>'+
     '<p class="hero-sub">سنة واحدة، اتجاه واحد</p>'+
+    yearProgressHTML()+
     '<div class="fields">'+
       '<label class="field"><span>كلمة السنة</span>'+
         '<input class="input input-word" data-path="year.word" value="'+esc(y.word)+'" placeholder="كلمة واحدة تختصر السنة" maxlength="30"></label>'+
@@ -1347,6 +1390,9 @@ function viewYear(){
     goalsHTML+
     '<button class="add" data-act="goal-add"><svg class="ic"><use href="#i-plus"/></svg> هدف جديد</button>'+
   '</section>'+
+
+  prioritiesCard()+
+  wheelCard()+
 
   '<section class="card">'+
     '<div class="card-head"><h2>السنة في نظرة</h2><span class="hint">دوسي على شهر</span></div>'+
@@ -1448,7 +1494,7 @@ function viewMonth(){
     var max = Math.max.apply(null, Object.keys(t.cats).map(function(k){return t.cats[k];}).concat([1]));
     return '<div class="cat"><span>'+c.name+'</span>'+
       '<div class="cbar"><i id="cat-bar-'+c.id+'" style="width:'+Math.round(t.cats[c.id]*100/max)+'%"></i></div>'+
-      '<b id="cat-val-'+c.id+'">'+money(t.cats[c.id])+'</b></div>';
+      '<b id="cat-val-'+c.id+'">'+money(t.cats[c.id])+' <i class="cshare">'+Math.round(t.cats[c.id]*100/Math.max(1,t.exp))+'%</i></b></div>';
   }).join('');
 
   return ''+
@@ -1461,6 +1507,8 @@ function viewMonth(){
   '<section class="card">'+
     '<div class="cal"><div class="cal-head">'+head+'</div><div class="cal-grid">'+cells+'</div></div>'+
   '</section>'+
+
+  focusCard(mk, mr)+
 
   '<section class="card" id="budget">'+
     '<div class="card-head"><h2>ميزانية الشهر</h2><span class="hint">بالجنيه</span></div>'+
@@ -1490,6 +1538,10 @@ function viewMonth(){
     '<div style="height:10px"></div>'+
     '<label class="field"><span>درس الشهر</span>'+
       '<input class="input" data-path="months.'+mk+'.review.lesson" value="'+esc(mr.review.lesson||'')+'" placeholder="جملة واحدة تفضل معاكي"></label>'+
+    '<div style="height:10px"></div>'+
+    '<div style="height:10px"></div>'+
+    '<label class="field"><span>أجمل لحظة في الشهر</span>'+
+      '<input class="input" data-path="months.'+mk+'.review.best" value="'+esc(mr.review.best||'')+'" placeholder="حاجة صغيرة تفتكريها بابتسامة"></label>'+
     '<div style="height:10px"></div>'+
     '<div class="well-row"><span class="wl">تقييم الشهر</span><div class="stars">'+starsHTML(mr.review.rating||0, mk)+'</div></div>'+
   '</section>';
@@ -1532,6 +1584,100 @@ function trendHTML(m, total, yy){
     row('النوم', sleep, 's', avg(ss,ns,' س')) +
     row('المية', water, 'w', avg(sw,nw,' ك')) +
     '<p class="fine" style="margin-top:12px">كل مربع يوم — الفاضي يعني لسه ما اتسجلش.</p>';
+}
+
+
+/* ---------- مؤشر السنة ---------- */
+function yearProgress(){
+  var start = new Date(Y,0,1), end = new Date(Y+1,0,1);
+  var total = Math.round((end-start)/864e5);
+  var now = new Date();
+  var passed = Math.round((Math.min(Math.max(now,start),end)-start)/864e5);
+  var pct = Math.max(0, Math.min(100, Math.round(passed/total*100)));
+  return { pct:pct, left:Math.max(0,total-passed), total:total };
+}
+function yearProgressHTML(){
+  var p = yearProgress();
+  var left = p.pct<=0 ? ('فاضل '+p.left+' يوم على أول السنة') : (p.left>0 ? ('فاضل '+p.left+' يوم') : 'السنة خلصت');
+  return '<div class="yp">'+
+    '<div class="yp-bar"><i style="width:'+p.pct+'%"></i></div>'+
+    '<div class="yp-meta"><span>'+p.pct+'% من السنة</span><span>'+left+'</span></div>'+
+  '</div>';
+}
+
+/* ---------- أهم 3 أولويات للسنة ---------- */
+function prioritiesCard(){
+  var rows = state.year.top3.map(function(t,i){
+    return '<div class="pri"><b>'+(i+1)+'</b>'+
+      '<input class="input" data-path="year.top3.'+i+'.t" value="'+esc(t&&t.t||'')+'" placeholder="'+
+      ['أهم حاجة السنة دي','تاني أهم حاجة','تالت أهم حاجة'][i]+'"></div>';
+  }).join('');
+  return '<section class="card">'+
+    '<div class="card-head"><h2>أهم 3 أولويات للسنة</h2><span class="hint">اللي بيفرق فعلاً</span></div>'+
+    rows+
+  '</section>';
+}
+
+/* ---------- عجلة الحياة ---------- */
+function wheelVals(){
+  return D.wheel.map(function(a){ var v = +state.year.wheel[a.id]; return isNaN(v)?5:Math.max(1,Math.min(10,v)); });
+}
+function radarSVG(vals){
+  var cx=70, cy=70, R=54, n=vals.length, i, p;
+  function pt(i,f){ var a=-Math.PI/2 + i*2*Math.PI/n; return [cx+Math.cos(a)*R*f, cy+Math.sin(a)*R*f]; }
+  var grid='';
+  [0.33,0.66,1].forEach(function(f){
+    var pts=[]; for(i=0;i<n;i++){ p=pt(i,f); pts.push(p[0].toFixed(1)+','+p[1].toFixed(1)); }
+    grid += '<polygon points="'+pts.join(' ')+'" fill="none" stroke="#E4D9C3" stroke-width="1"/>';
+  });
+  var axes='';
+  for(i=0;i<n;i++){ p=pt(i,1); axes += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#ECE3CF" stroke-width="1"/>'; }
+  var vp=[]; for(i=0;i<n;i++){ p=pt(i, Math.max(0.08, vals[i]/10)); vp.push(p[0].toFixed(1)+','+p[1].toFixed(1)); }
+  return '<svg class="radar" viewBox="0 0 140 140" aria-hidden="true">'+grid+axes+
+    '<polygon id="wheel-poly" points="'+vp.join(' ')+'" fill="rgba(47,93,80,.15)" stroke="#2F5D50" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="70" cy="70" r="2.2" fill="#B08442"/></svg>';
+}
+function wheelCard(){
+  var vals = wheelVals();
+  var rows = D.wheel.map(function(a, i){
+    return '<div class="wrow"><span>'+a.name+'</span>'+
+      '<input type="range" min="1" max="10" step="1" value="'+vals[i]+'" data-path="year.wheel.'+a.id+'" aria-label="'+a.name+'">'+
+      '<b id="wv-'+a.id+'">'+vals[i]+'</b></div>';
+  }).join('');
+  return '<section class="card">'+
+    '<div class="card-head"><h2>عجلة الحياة</h2><span class="hint">من 1 لـ 10</span></div>'+
+    radarSVG(vals)+
+    rows+
+  '</section>';
+}
+function wheelLive(){
+  var vals = wheelVals(), n = vals.length, cx=70, cy=70, R=54, pts=[];
+  for(var i=0;i<n;i++){
+    var a = -Math.PI/2 + i*2*Math.PI/n, f = Math.max(0.08, vals[i]/10);
+    pts.push((cx+Math.cos(a)*R*f).toFixed(1)+','+(cy+Math.sin(a)*R*f).toFixed(1));
+  }
+  var poly = document.getElementById('wheel-poly');
+  if(poly) poly.setAttribute('points', pts.join(' '));
+  D.wheel.forEach(function(a, i){
+    var el = document.getElementById('wv-'+a.id);
+    if(el) el.textContent = vals[i];
+  });
+}
+
+/* ---------- تركيز الشهر ---------- */
+function focusCard(mk, mr){
+  var goals = '';
+  for(var i=0;i<3;i++){
+    goals += '<input class="input" style="margin-bottom:8px" data-path="months.'+mk+'.goals.'+i+'" value="'+esc(mr.goals[i]||'')+'" placeholder="هدف '+(i+1)+' للشهر">';
+  }
+  return '<section class="card">'+
+    '<div class="card-head"><h2>تركيز الشهر</h2><span class="hint">حاجة واحدة كبيرة</span></div>'+
+    '<label class="field"><span>الأولوية الكبرى</span>'+
+      '<input class="input" data-path="months.'+mk+'.focus" value="'+esc(mr.focus||'')+'" placeholder="إيه أهم حاجة الشهر ده؟"></label>'+
+    '<div style="height:12px"></div>'+
+    '<span class="field"><span style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">أهداف الشهر</span></span>'+
+    goals+
+  '</section>';
 }
 
 /* ---------- الأسبوع ---------- */
