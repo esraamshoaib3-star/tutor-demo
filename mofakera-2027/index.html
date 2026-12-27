@@ -2584,7 +2584,16 @@ window.addEventListener('beforeinstallprompt', function(e){
 });
 if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then(function(reg){
+      window.__swReg = reg;
+      setTimeout(function(){ reg.update().catch(function(){}); }, 1500);
+    }).catch(function(){});
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && window.__swReg) window.__swReg.update().catch(function(){});
+  });
+  navigator.serviceWorker.addEventListener('message', function(e){
+    if(e.data && e.data.type==='update') toast('في نسخة جديدة — اقفلي المفكرة وافتحيها تاني');
   });
 }
 render({top:true});
