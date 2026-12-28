@@ -132,6 +132,14 @@
 
   <div id="homeCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
+  <div class="space-y-2">
+    <div class="flex items-center justify-between px-1">
+      <h4 class="text-[12px] font-extrabold text-slate-800">أنواع المحتوى</h4>
+      <span class="text-[10px] font-bold text-slate-400">كل نوع صفحته</span>
+    </div>
+    <div id="homeToolCards" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+  </div>
+
   <p class="text-center text-[10px] text-slate-400 font-semibold leading-relaxed pt-1">الكلام والخطط بتتولد جاهزة، والنشر والضغط جوه Ads Manager بإيدك.</p>
 </section>
 
@@ -2157,6 +2165,7 @@ let state = {
   saved: [],
   genCount: 0,
   results: [],
+  byTool: {},
   anResult: null,
   video: { script: null, photos: [], structId: null, transition: 'fade', beat: true },
   ui: {
@@ -2314,15 +2323,41 @@ function renderNav() {
   paintIcons(side); paintIcons(bottom); paintIcons(more);
 }
 
-function setPage(id) {
-  const n = NAV.find(x => x.id === id) || NAV[0];
+function applySub(page, sub) {
+  if (!sub) return;
+  if (page === 'generator' && TOOLS.some(t => t.id === sub)) setTool(sub);
+  if (page === 'tools' && TOOL_TABS.some(t => t.id === sub)) state.ui.toolTab = sub;
+  if (page === 'roadmap' && RM_TABS.some(t => t.id === sub)) state.ui.rmTab = sub;
+}
+
+function subOf(page) {
+  if (page === 'generator') return state.ui.tool;
+  if (page === 'tools') return state.ui.toolTab;
+  if (page === 'roadmap') return state.ui.rmTab;
+  return '';
+}
+
+function setTool(t) {
+  state.ui.tool = t;
+  state.results = state.byTool[t] || [];
+}
+
+function setPage(page, sub) {
+  const raw = String(page || '').split('/');
+  const n = NAV.find(x => x.id === raw[0]) || NAV[0];
   state.ui.page = n.id;
+  applySub(n.id, sub || raw[1]);
+
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   const el = document.getElementById('page-' + n.id);
   if (el) { el.classList.remove('hidden'); el.classList.add('animate-fade'); }
-  document.getElementById('pageTitle').textContent = n.title;
-  document.getElementById('pageSub').textContent = n.sub;
-  if (location.hash !== '#/' + n.id) history.replaceState(null, '', '#/' + n.id);
+
+  const toolObj = TOOLS.find(t => t.id === state.ui.tool);
+  document.getElementById('pageTitle').textContent = (n.id === 'generator' && toolObj) ? toolObj.name : n.title;
+  document.getElementById('pageSub').textContent = (n.id === 'generator' && toolObj) ? 'صفحة ' + toolObj.name + ' لوحدها — والنتايج بتتحفظ في المكتبة' : n.sub;
+
+  const hash = '#/' + n.id + (subOf(n.id) ? '/' + subOf(n.id) : '');
+  if (location.hash !== hash) history.replaceState(null, '', hash);
   renderNav();
   renderPage(n.id);
   paintIcons();
@@ -2414,11 +2449,10 @@ function renderResults() {
     regen.classList.add('hidden');
     box.innerHTML = `<div class="card rounded-2xl p-8 text-center">
       <p class="text-sm font-bold text-slate-600">اكتبي تفاصيل المحتوى واضغطي «ولّد 3 صيغ جديدة»</p>
-      <p class="text-[11px] text-slate-400 mt-1">كل ضغطة بتجيب زاوية وهيكل مختلف</p></div>`;
+      <p class="text-[11px] text-slate-400 mt-1">كل ضغطة بتجيب زاوية وهيكل مختلف، والنتيجة بتتحفظ في المكتبة</p></div>`;
     return;
   }
   regen.classList.remove('hidden');
-  const tool = state.ui.tool;
   box.innerHTML = items.map((it, i) => `
     <div class="card card-hover rounded-2xl p-3.5 space-y-2.5 animate-fade">
       <div class="flex items-start justify-between gap-2">
@@ -2427,7 +2461,6 @@ function renderResults() {
           <span class="inline-block text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg mr-1">زاوية: ${escapeHtml(it.angle)}</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" data-save="${i}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 text-[11px] font-bold flex items-center gap-1"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i><span>حفظ</span></button>
           <button type="button" data-copy="${i}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>نسخ</span></button>
         </div>
       </div>
@@ -2444,10 +2477,29 @@ function runGeneration() {
     extra: document.getElementById('genExtra').value,
     tone: state.ui.tone
   };
-  state.results = generate(state.ui.tool, opts, 3);
+  const tool = state.ui.tool;
+  state.results = generate(tool, opts, 3);
+  state.byTool[tool] = state.results;
   state.genCount += 1;
+
+  const b = activeBrand();
+  const stamp = Date.now();
+  state.results.forEach((r, i) => {
+    state.saved.unshift({
+      id: 'sv' + stamp + '-' + i,
+      tool,
+      title: r.label,
+      angle: r.angle,
+      brandName: b.name,
+      text: r.text,
+      ts: stamp,
+      open: false
+    });
+  });
+  if (state.saved.length > 200) state.saved = state.saved.slice(0, 200);
+
   save(); renderResults(); renderHeaderBits(); paintIcons();
-  toast('3 صيغ جديدة — كل واحدة بزاوية مختلفة');
+  toast('3 صيغ جديدة — واتحفظوا في المكتبة');
 }
 
 /* =========================================================
@@ -2520,7 +2572,14 @@ function renderHome() {
       <i data-lucide="chevron-left" class="w-4 h-4 text-slate-300 shrink-0"></i>
     </button>`;
   }).join('');
+  document.getElementById('homeToolCards').innerHTML = TOOLS.map(t => `
+    <button type="button" data-nav="generator/${t.id}" class="card card-hover rounded-2xl p-3 flex items-center gap-2 text-right">
+      <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="${t.icon}" class="w-4 h-4"></i></span>
+      <span class="min-w-0"><span class="block text-[11px] font-extrabold text-slate-900 truncate">${t.name}</span>
+      <span class="block text-[9px] text-slate-400 font-semibold truncate">${t.desc}</span></span>
+    </button>`).join('');
   paintIcons(document.getElementById('homeCards'));
+  paintIcons(document.getElementById('homeToolCards'));
   paintIcons(document.getElementById('homeBrandLine'));
 }
 
@@ -2869,29 +2928,44 @@ function renderSocial() {
 /* =========================================================
    SAVED + PLANS
    ========================================================= */
+function fmtDate(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const p = n => String(n).padStart(2, '0');
+  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
 function renderSaved() {
   const q = state.ui.savedSearch.trim().toLowerCase();
   const list = state.saved.filter(s => {
     if (state.ui.savedFilter !== 'all' && s.tool !== state.ui.savedFilter) return false;
-    if (q && !((s.title + ' ' + s.text + ' ' + s.brandName).toLowerCase().includes(q))) return false;
+    if (q && !((s.title + ' ' + s.text + ' ' + (s.brandName || '')).toLowerCase().includes(q))) return false;
     return true;
   });
   const box = document.getElementById('savedList');
-  if (!list.length) { box.innerHTML = '<div class="card rounded-2xl p-10 text-center text-slate-400 text-sm font-bold">مفيش نصوص محفوظة</div>'; return; }
-  box.innerHTML = list.map(s => `
+  if (!list.length) { box.innerHTML = '<div class="card rounded-2xl p-10 text-center text-slate-400 text-sm font-bold">مفيش نتايج محفوظة — أي نتيجة بتتولد بتتحفظ هنا لوحدها</div>'; return; }
+  box.innerHTML = list.map(s => {
+    const toolObj = TOOLS.find(t => t.id === s.tool);
+    return `
     <div class="card rounded-2xl p-3.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full truncate">${escapeHtml(s.title)}</span>
-          <span class="text-[10px] text-slate-400 font-bold shrink-0">${escapeHtml(s.brandName || '')}</span>
+        <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+          <span class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">${escapeHtml(toolObj ? toolObj.name : 'محتوى')}</span>
+          <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full truncate">${escapeHtml(s.title)}</span>
+          <span class="text-[10px] text-slate-400 font-bold tabular-nums" dir="ltr">${fmtDate(s.ts)}</span>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-togglesaved="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold">${s.open ? 'إغلاق' : 'فتح'}</button>
           <button type="button" data-copysaved="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold">نسخ</button>
           <button type="button" data-delsaved="${s.id}" class="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
         </div>
       </div>
-      <p class="text-[11px] text-slate-700 whitespace-pre-line leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">${escapeHtml(s.text)}</p>
-    </div>`).join('');
+      ${s.open
+        ? `<textarea data-savededit="${s.id}" rows="8" class="w-full text-[11px] leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100 resize-y">${escapeHtml(s.text)}</textarea>
+           <div class="text-[9px] font-bold text-slate-400">${escapeHtml(s.brandName || '')}</div>`
+        : `<p class="text-[11px] text-slate-700 whitespace-pre-line leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100 line-2">${escapeHtml(s.text)}</p>`}
+    </div>`;
+  }).join('');
   paintIcons(box);
 }
 
@@ -3297,7 +3371,7 @@ function bindEvents() {
     }
 
     const tool = el('[data-tool]');
-    if (tool) { state.ui.tool = tool.dataset.tool; renderTools(); paintIcons(); return; }
+    if (tool) { setPage('generator/' + tool.dataset.tool); return; }
 
     const tone = el('[data-tone]');
     if (tone) { state.ui.tone = tone.dataset.tone; renderTonePills(); return; }
@@ -3365,7 +3439,7 @@ function bindEvents() {
     if (ca && state.anResult) { copyText(state.anResult.outputs[Number(ca.dataset.copyan)].text); return; }
 
     const rt = el('[data-rmtab]');
-    if (rt) { state.ui.rmTab = rt.dataset.rmtab; renderRoadmapPage(); paintIcons(); return; }
+    if (rt) { setPage('roadmap/' + rt.dataset.rmtab); return; }
     const pal = el('[data-pal]');
     if (pal) { state.ui.palette = pal.dataset.pal; renderDesign(); paintIcons(); return; }
     const dop = el('[data-delop]');
@@ -3394,7 +3468,7 @@ function bindEvents() {
     }
 
     const tt = el('[data-tooltab]');
-    if (tt) { state.ui.toolTab = tt.dataset.tooltab; renderToolsPage(); paintIcons(); return; }
+    if (tt) { setPage('tools/' + tt.dataset.tooltab); return; }
     const mv = el('[data-movek]');
     if (mv) {
       const item = state.kanban.find(k => k.id === mv.dataset.movek);
@@ -3442,6 +3516,12 @@ function bindEvents() {
       return;
     }
 
+    const tgs = el('[data-togglesaved]');
+    if (tgs) {
+      const s0 = state.saved.find(x => x.id === tgs.dataset.togglesaved);
+      if (s0) { s0.open = !s0.open; save(); renderSaved(); paintIcons(); }
+      return;
+    }
     const cs = el('[data-copysaved]');
     if (cs) { const s = state.saved.find(x => x.id === cs.dataset.copysaved); if (s) copyText(s.text); return; }
     const ds = el('[data-delsaved]');
@@ -3482,6 +3562,10 @@ function bindEvents() {
     if (t.id === 'proSlider' || t.id === 'agSlider') renderPlans();
     if (t.id === 'replySearch') { state.ui.replySearch = t.value; renderReplies(); paintIcons(); }
     if (t.id === 'savedSearch') { state.ui.savedSearch = t.value; renderSaved(); paintIcons(); }
+    if (t.matches('[data-savededit]')) {
+      const item = state.saved.find(x => x.id === t.dataset.savededit);
+      if (item) { item.text = t.value; save(); }
+    }
   });
 
   document.body.addEventListener('change', e => {
@@ -3620,7 +3704,8 @@ function init() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawFrame(0));
   window.addEventListener('hashchange', () => {
     const h = (location.hash || '').replace('#/', '');
-    if (h && h !== state.ui.page && NAV.some(n => n.id === h)) setPage(h);
+    const root = h.split('/')[0];
+    if (h && NAV.some(n => n.id === root)) setPage(h);
   });
 }
 
