@@ -193,14 +193,23 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px;display:block}
 .hero-sub{font-size:12.5px;color:var(--ink-2);margin-top:2px;letter-spacing:.4px}
 .hero .fields{margin-top:16px;display:flex;flex-direction:column;gap:12px}
 
-.field{display:block}
+.field{display:block;position:relative}
 .field>span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:.3px}
+.field.has-text>span{padding-inline-end:30px}
+.f-plus{position:absolute;inset-inline-end:-3px;top:-11px;width:26px;height:26px;border-radius:99px;border:0;
+  background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;padding:0;z-index:3}
+.field>span~.f-plus{top:-4px;inset-inline-end:0}
+.f-plus .ic{width:13px;height:13px;stroke-width:2.6}
+.f-plus::after{content:"";position:absolute;inset:-8px;border-radius:99px}
+.f-plus:active{background:var(--accent-soft)}
 .input,.area,.sel{
   width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);
   padding:9px 11px;font-size:15px;line-height:1.6;color:var(--ink);
   transition:border-color .12s,box-shadow .12s;
 }
-.area{min-height:64px;line-height:1.7}
+.area{min-height:64px;line-height:1.7;overflow:hidden;resize:none}
+.area.one{min-height:0;height:auto;overflow:hidden;resize:none}
+.area.input-word{min-height:0;font-family:var(--fd);font-size:22px;padding:8px 11px;line-height:1.5}
 .input::placeholder,.area::placeholder{color:#B6AC9E}
 .input:focus,.area:focus,.sel:focus{outline:0;border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft)}
 .input-word{font-family:var(--fd);font-size:22px;padding:8px 11px}
@@ -228,6 +237,12 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px;display:block}
 .check[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .check[aria-pressed="true"] .ic{opacity:1}
 .step .input{border-color:transparent;background:transparent;padding:5px 4px;font-size:14.5px}
+.step .area{flex:1;min-width:0;border-color:transparent;background:transparent;padding:5px 4px;font-size:14.5px;
+  line-height:1.6;min-height:0}
+.step .area:focus{background:#fff;border-color:var(--line)}
+.step.done .area{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9BEAD}
+.pri .area{flex:1;min-width:0;min-height:0;padding:7px 10px;font-size:14px}
+.sched-row .area{flex:1;min-width:0;min-height:0;padding:8px 10px;font-size:14px}
 .step .input:focus{background:#fff;border-color:var(--line)}
 .step.done .input{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9BEAD}
 .mini-x{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;color:#C3B8A8;border-radius:8px}
@@ -538,6 +553,44 @@ button.hint{color:var(--accent);font-size:11.5px}
 .ram-group h3{font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:7px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .ram-acts{margin-top:8px}
+/* حصالة السنة */
+.jar{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.jar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.jar-t{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.jar-t .ic{width:16px;height:16px;stroke-width:2}
+.jar-chip{font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 9px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.jar-amt{display:flex;align-items:center;gap:6px;margin-bottom:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.jar-amt .input{width:64px;text-align:center;padding:1px 4px 2px;font-size:16px;font-weight:600;color:var(--accent);
+  background:transparent;border:0;border-bottom:1.5px dashed var(--gold);border-radius:0}
+.jar-amt .input:focus{outline:0;border-bottom:1.5px solid var(--accent-2);box-shadow:none}
+.jar-hero{display:flex;align-items:center;gap:16px}
+.jfig{flex:none;display:flex;flex-direction:column;align-items:center}
+.jneck{width:22px;height:7px;border:1.5px solid var(--accent-2);border-bottom:0;border-radius:4px 4px 0 0;
+  background:var(--accent-soft)}
+.jbody{position:relative;width:46px;height:64px;border:1.5px solid var(--accent-2);border-radius:5px 5px 13px 13px;
+  background:var(--accent-tint);overflow:hidden}
+.jbody::after{content:"";position:absolute;inset-block:7px 9px;inset-inline-start:6px;width:4px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:.7;z-index:2}
+.jbody i{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(180deg,#CB9F5D,var(--gold));
+  border-radius:3px 3px 11px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:height .35s ease}
+.jar-hero-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.jar-lbl{font-size:10.5px;color:var(--muted);line-height:1.4}
+.jar-num{display:flex;align-items:baseline;gap:5px;margin-top:-1px}
+.jar-num b{font-family:var(--fd);font-size:38px;line-height:1.18;color:var(--accent);font-variant-numeric:tabular-nums}
+.jar-num i{font-style:normal;font-size:12px;color:var(--accent-2)}
+.jar-proj{font-size:11px;color:var(--muted);margin-top:2px}
+.jar-proj b{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.jpanel{margin-top:15px;background:#FBF6EC;border:1px solid var(--line-2);border-radius:14px;padding:9px 8px}
+.jdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.jday{height:29px;border:0;background:transparent;border-radius:99px;font-size:11.5px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;transition:background .15s ease,transform .1s ease}
+.jday:active{transform:scale(.93)}
+.jday.on{background:var(--accent);color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(47,93,80,.22)}
+.jar-bar{height:7px;border-radius:99px;background:var(--line-2);overflow:hidden;margin:15px 0 8px}
+.jar-bar i{display:block;height:100%;background:linear-gradient(270deg,var(--gold),#CB9F5D);border-radius:99px;
+  transition:width .35s ease}
+.jar-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .chip{border:1px solid var(--line);border-radius:10px;padding:8px 3px;font-size:11px;color:var(--ink-2);
   background:#fff;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;text-align:center;line-height:1.2}
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-2);color:var(--accent);font-weight:600}
@@ -668,6 +721,7 @@ button.hint{color:var(--accent);font-size:11.5px}
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20.5v-12M7 13.5l5-5 5 5M4.5 3.5h15"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s6.8-6.1 6.8-11a6.8 6.8 0 1 0-13.6 0c0 4.9 6.8 11 6.8 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7 8.7 8.7 0 1 0 20.3 14.6z"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><path d="M8 3.2h8M9.2 3.2v2.1M14.8 3.2v2.1"/><path d="M6.2 6.6h11.6c.7 0 1.2.6 1.1 1.3l-.9 9.6a3.2 3.2 0 0 1-3.2 2.9H9.2a3.2 3.2 0 0 1-3.2-2.9l-.9-9.6c-.1-.7.4-1.3 1.1-1.3z"/><path d="M9.6 11.4h4.8"/></symbol>
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4s5.6 6 5.6 10.1a5.6 5.6 0 0 1-11.2 0C6.4 9.4 12 3.4 12 3.4z"/></symbol>
 </svg>
 
@@ -793,7 +847,7 @@ window.PLANNER_DATA = {
     ]
   },
 
-  version: '1.1.0'
+  version: '1.3.0'
 };
 
 </script>
@@ -854,6 +908,7 @@ function blank(){
     habits:[], routines:{ morning:[], evening:[] },
     ramadan:{ days:{}, quran:{ mode:'pages' }, sadaqah:[], customActs:[] },
     board: [],
+    jar:{ perDay:'', days:{} },
     settings:{ cycleOn:false }
   };
   D.defaults.habits.forEach(function(n){ st.habits.push({id:uid('h'), name:n}); });
@@ -1078,7 +1133,8 @@ function render(opts){
   var side = $('#side'); if(side) side.innerHTML = sideHTML();
   $('#sheet').innerHTML = ui.sheet? sheetHTML() : '';
   if(ui.view==='board') boardHydrate();
-  growAllGoalTitles();
+  growAllAreas();
+  syncFieldPlus();
   if(ui.focus){
     var el = document.querySelector('[data-path="'+ui.focus+'"]');
     if(el){ el.focus(); if(el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); }
@@ -1117,16 +1173,75 @@ function growAllGoalTitles(){
   for(var i=0;i<els.length;i++) growGoalTitle(els[i]);
 }
 
+/* أي خانة كتابة حرّة بتكبر مع الكلام — عشان الكلام ما يختفيش جوه الصندوق */
+function growArea(el){
+  if(!el || el.tagName!=='TEXTAREA') return;
+  if(el.offsetParent===null){ el.style.height=''; return; }   /* مقفولة جوه تفاصيل */
+  el.style.height='auto';
+  var extra = (el.offsetHeight||0) - (el.clientHeight||0);
+  var h = (el.scrollHeight||0) + (extra>0? extra : 0);
+  if(h) el.style.height = h+'px';
+}
+function growAllAreas(root){
+  var els = (root||document).querySelectorAll('textarea');
+  for(var i=0;i<els.length;i++) growArea(els[i]);
+}
+/* صندوق كتابة حرّة من سطر واحد، بيكبر لوحده */
+function ta(path, val, ph, cls, attrs){
+  return '<textarea class="area one'+(cls? ' '+cls : '')+'" rows="1" data-path="'+path+'" placeholder="'+esc(ph||'')+'"'+(attrs||'')+'>'+esc(val==null? '' : val)+'</textarea>';
+}
+/* علامة + جنب أي خانة فيها كلام: تفتحها وتوديكي لآخر الكلام */
+function fieldControl(f){
+  if(!f) return null;
+  var els = f.querySelectorAll('textarea,input[data-path]');
+  for(var i=0;i<els.length;i++){ if(els[i].tagName==='TEXTAREA' || els[i].type!=='checkbox') return els[i]; }
+  return null;
+}
+function fieldPlus(f, on){
+  if(!f || !f.classList) return;
+  f.classList.toggle('has-text', !!on);
+  if(!on) return;
+  if(f.querySelector('.f-plus')) return;
+  var b = document.createElement('button');
+  b.type='button'; b.className='f-plus'; b.setAttribute('data-act','field-plus');
+  b.setAttribute('aria-label','أضيفي للكلام');
+  b.innerHTML = '<svg class="ic"><use href="#i-plus"/></svg>';
+  f.appendChild(b);
+}
+function syncFieldPlus(root){
+  var fs = (root||document).querySelectorAll('.field');
+  for(var i=0;i<fs.length;i++){
+    var c = fieldControl(fs[i]);
+    if(!c) continue;
+    fieldPlus(fs[i], !!String(c.value||'').trim());
+  }
+}
+
+/* الكلام الباين على قد اللي مكتوب: مع الدوران، ومع فتح التفاصيل، وبعد تحميل الخطوط */
+window.addEventListener('resize', function(){
+  clearTimeout(window.__growT);
+  window.__growT = setTimeout(function(){ growAllAreas(); }, 120);
+});
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ growAllAreas(); }, 250); });
+document.addEventListener('toggle', function(e){
+  if(e.target && e.target.tagName==='DETAILS') growAllAreas();
+}, true);
+if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+  document.fonts.ready.then(function(){ growAllAreas(); });
+}
+
 /* ---------- أحداث ---------- */
 document.addEventListener('input', function(e){
   var t = e.target;
   var p = t.getAttribute && t.getAttribute('data-path');
   if(!p) return;
-  if(t.classList && t.classList.contains('goal-title')) growGoalTitle(t);
+  if(t.tagName==='TEXTAREA') growArea(t);
+  if(t.closest){ var fEl = t.closest('.field'); if(fEl) fieldPlus(fEl, !!String(t.value||'').trim()); }
   sp(p, t.value);
   saveSoon();
   if(p.indexOf('.review')>-1 || p.indexOf('.income')>-1 || p.indexOf('.expenses')>-1) updateBudget();
   if(p.indexOf('year.wheel')===0) wheelLive();
+  if(p.indexOf('jar.')===0) updateJar();
 });
 document.addEventListener('change', function(e){
   var t = e.target;
@@ -1271,6 +1386,28 @@ function handleAction(act, ds, el){
     save(); render(); return;
   }
   if(act==='exp-del'){ mr.expenses.splice(+ds.i,1); save(); render(); return; }
+
+  /* علامة + جنب خانة فيها كلام */
+  if(act==='field-plus'){
+    var fld = el && el.closest ? el.closest('.field') : null;
+    var ctl = fieldControl(fld);
+    if(ctl){
+      ctl.focus();
+      try{ if(ctl.setSelectionRange) ctl.setSelectionRange(ctl.value.length, ctl.value.length); }catch(e){}
+      if(ctl.scrollIntoView) ctl.scrollIntoView({block:'center'});
+    }
+    return;
+  }
+  if(act==='jar-tog'){
+    state.jar = state.jar || { perDay:'', days:{} };
+    state.jar.days = state.jar.days || {};
+    var jk2 = ds.d;
+    if(state.jar.days[jk2]) delete state.jar.days[jk2]; else state.jar.days[jk2] = true;
+    save();
+    if(el && el.classList){ el.classList.toggle('on', !!state.jar.days[jk2]); el.setAttribute('aria-pressed', state.jar.days[jk2]?'true':'false'); }
+    updateJar();
+    return;
+  }
 
   /* الحالة اليومية */
   if(act==='mood'){
@@ -1475,7 +1612,7 @@ function viewYear(){
     yearProgressHTML()+
     '<div class="fields">'+
       '<label class="field"><span>كلمة السنة</span>'+
-        '<input class="input input-word" data-path="year.word" value="'+esc(y.word)+'" placeholder="كلمة واحدة تختصر السنة" maxlength="30"></label>'+
+        ta('year.word', y.word, 'كلمة واحدة تختصر السنة', 'input-word', ' maxlength="30"')+'</label>'+
       '<label class="field"><span>هدف السنة</span>'+
         '<textarea class="area" rows="2" data-path="year.goal" placeholder="إيه اللي عايزة توصليله آخر 2027؟">'+esc(y.goal)+'</textarea></label>'+
     '</div>'+
@@ -1535,6 +1672,22 @@ function goalHTML(g, i){
     '<div class="steps">'+stepsBody+'</div>'+
     '<button class="add" data-act="step-add" data-g="'+idx+'"><svg class="ic"><use href="#i-plus"/></svg> خطوة</button>'+
   '</div>';
+}
+
+function updateJar(){
+  var jar = state.jar || { perDay:'', days:{} };
+  var d = jar.days || {};
+  var n = 0; Object.keys(d).forEach(function(k){ if(d[k]) n++; });
+  var per = +jar.perDay || 0;
+  var set = function(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; };
+  var pct = Math.round(n*100/365);
+  set('jar-total', money(n*per));
+  set('jar-year', money(per*365));
+  set('jar-count', n+' يوم من 365');
+  set('jar-meta', n+' من 365 يوم');
+  set('jar-pct', pct+'%');
+  var bar = document.getElementById('jar-bar'); if(bar) bar.style.width = pct+'%';
+  var fill = document.getElementById('jar-fill'); if(fill) fill.style.height = (n>0? Math.max(pct,6) : 0)+'%';
 }
 
 function miniMonth(m){
@@ -1601,6 +1754,37 @@ function viewMonth(){
       '<b id="cat-val-'+c.id+'">'+money(t.cats[c.id])+' <i class="cshare">'+Math.round(t.cats[c.id]*100/Math.max(1,t.exp))+'%</i></b></div>';
   }).join('');
 
+  /* حصالة السنة: مبلغ يومي + تعليم الأيام */
+  var jar = state.jar || { perDay:'', days:{} };
+  var jarDays = jar.days || {};
+  var jarPer = +jar.perDay || 0;
+  var jarCount = 0;
+  Object.keys(jarDays).forEach(function(kk){ if(jarDays[kk]) jarCount++; });
+  var jarCells = '';
+  for(var jd=1; jd<=total; jd++){
+    var jk = yy+'-'+pad(m+1)+'-'+pad(jd);
+    jarCells += '<button class="jday'+(jarDays[jk]?' on':'')+'" data-act="jar-tog" data-d="'+jk+'" aria-pressed="'+(jarDays[jk]?'true':'false')+'" aria-label="يوم '+jd+'">'+jd+'</button>';
+  }
+  var jarPct = Math.round(jarCount*100/365);
+  var jarHTML = '<div class="jar">'+
+    '<div class="jar-head"><span class="jar-t"><svg class="ic"><use href="#i-jar"/></svg> حصالة السنة</span>'+
+      '<span class="jar-chip" id="jar-count">'+jarCount+' يوم من 365</span></div>'+
+    '<div class="jar-amt"><span>كل يوم أحط</span>'+
+      '<input class="input num" inputmode="decimal" data-path="jar.perDay" value="'+esc(jar.perDay)+'" placeholder="0">'+
+      '<span>جنيه، وأعلّم على اليوم</span></div>'+
+    '<div class="jar-hero">'+
+      '<span class="jfig"><b class="jneck"></b><span class="jbody"><i id="jar-fill" style="height:'+(jarCount? Math.max(jarPct,6) : 0)+'%"></i></span></span>'+
+      '<span class="jar-hero-t">'+
+        '<span class="jar-lbl">في الحصالة</span>'+
+        '<span class="jar-num"><b id="jar-total">'+money(jarCount*jarPer)+'</b><i>جنيه</i></span>'+
+        '<span class="jar-proj">لو كمّلتي كل يوم <b id="jar-year">'+money(jarPer*365)+'</b> جنيه</span>'+
+      '</span>'+
+    '</div>'+
+    '<div class="jpanel"><div class="jdays">'+jarCells+'</div></div>'+
+    '<div class="jar-bar"><i id="jar-bar" style="width:'+jarPct+'%"></i></div>'+
+    '<div class="jar-meta"><span id="jar-meta">'+jarCount+' من 365 يوم</span><span id="jar-pct">'+jarPct+'%</span></div>'+
+  '</div>';
+
   return ''+
   '<div class="period">'+
     '<button class="icon-btn" data-act="prev" data-step="month" aria-label="الشهر اللي فات"><svg class="ic"><use href="#i-chev"/></svg></button>'+
@@ -1627,6 +1811,7 @@ function viewMonth(){
       '<div class="total'+(t.left<0?' neg':'')+'"><span>الباقي</span><b id="tot-left">'+money(t.left)+'</b></div>'+
     '</div>'+
     (catsHTML? '<div class="cats">'+catsHTML+'</div>' : '')+
+    jarHTML+
   '</section>'+
 
   '<section class="card">'+
@@ -1641,11 +1826,11 @@ function viewMonth(){
     field('إيه اللي تعبك؟','months.'+mk+'.review.not','من غير لوم')+
     '<div style="height:10px"></div>'+
     '<label class="field"><span>درس الشهر</span>'+
-      '<input class="input" data-path="months.'+mk+'.review.lesson" value="'+esc(mr.review.lesson||'')+'" placeholder="جملة واحدة تفضل معاكي"></label>'+
+      ta('months.'+mk+'.review.lesson', mr.review.lesson, 'جملة واحدة تفضل معاكي')+'</label>'+
     '<div style="height:10px"></div>'+
     '<div style="height:10px"></div>'+
     '<label class="field"><span>أجمل لحظة في الشهر</span>'+
-      '<input class="input" data-path="months.'+mk+'.review.best" value="'+esc(mr.review.best||'')+'" placeholder="حاجة صغيرة تفتكريها بابتسامة"></label>'+
+      ta('months.'+mk+'.review.best', mr.review.best, 'حاجة صغيرة تفتكريها بابتسامة')+'</label>'+
     '<div style="height:10px"></div>'+
     '<div class="well-row"><span class="wl">تقييم الشهر</span><div class="stars">'+starsHTML(mr.review.rating||0, mk)+'</div></div>'+
   '</section>';
@@ -1713,8 +1898,7 @@ function yearProgressHTML(){
 function prioritiesCard(){
   var rows = state.year.top3.map(function(t,i){
     return '<div class="pri"><b>'+(i+1)+'</b>'+
-      '<input class="input" data-path="year.top3.'+i+'.t" value="'+esc(t&&t.t||'')+'" placeholder="'+
-      ['أهم حاجة السنة دي','تاني أهم حاجة','تالت أهم حاجة'][i]+'"></div>';
+      ta('year.top3.'+i+'.t', t&&t.t, ['أهم حاجة السنة دي','تاني أهم حاجة','تالت أهم حاجة'][i])+'</div>';
   }).join('');
   return '<section class="card">'+
     '<div class="card-head"><h2>أهم 3 أولويات للسنة</h2><span class="hint">اللي بيفرق فعلاً</span></div>'+
@@ -1772,12 +1956,12 @@ function wheelLive(){
 function focusCard(mk, mr){
   var goals = '';
   for(var i=0;i<3;i++){
-    goals += '<input class="input" style="margin-bottom:8px" data-path="months.'+mk+'.goals.'+i+'" value="'+esc(mr.goals[i]||'')+'" placeholder="هدف '+(i+1)+' للشهر">';
+    goals += ta('months.'+mk+'.goals.'+i, mr.goals[i], 'هدف '+(i+1)+' للشهر', '', ' style="margin-bottom:8px"');
   }
   return '<section class="card">'+
     '<div class="card-head"><h2>تركيز الشهر</h2><span class="hint">حاجة واحدة كبيرة</span></div>'+
     '<label class="field"><span>الأولوية الكبرى</span>'+
-      '<input class="input" data-path="months.'+mk+'.focus" value="'+esc(mr.focus||'')+'" placeholder="إيه أهم حاجة الشهر ده؟"></label>'+
+      ta('months.'+mk+'.focus', mr.focus, 'إيه أهم حاجة الشهر ده؟')+'</label>'+
     '<div style="height:12px"></div>'+
     '<span class="field"><span style="display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px">أهداف الشهر</span></span>'+
     goals+
@@ -2065,7 +2249,7 @@ function viewWeek(){
   var top = wk.top3.map(function(t,i){
     return '<div class="step'+(t.d?' done':'')+'">'+
       '<button class="check" data-act="wtop-toggle" data-i="'+i+'" aria-pressed="'+(t.d?'true':'false')+'" aria-label="تم"><svg class="ic"><use href="#i-check"/></svg></button>'+
-      '<input class="input" data-path="weeks.'+key+'.top3.'+i+'.t" value="'+esc(t.t)+'" placeholder="حاجة مهمة">'+
+      ta('weeks.'+key+'.top3.'+i+'.t', t.t, 'حاجة مهمة')+
       '<button class="mini-x" data-act="wtop-del" data-i="'+i+'" aria-label="امسحي"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>'+
     '</div>';
   }).join('');
@@ -2098,7 +2282,7 @@ function viewWeek(){
     '<button class="add" data-act="wtop-add"><svg class="ic"><use href="#i-plus"/></svg> أضيفي</button>'+
     '<div class="divider"></div>'+
     '<label class="field"><span>تركيز الأسبوع</span>'+
-      '<input class="input" data-path="weeks.'+key+'.focus" value="'+esc(wk.focus||'')+'" placeholder="جملة واحدة: الأسبوع ده عن إيه؟"></label>'+
+      ta('weeks.'+key+'.focus', wk.focus, 'جملة واحدة: الأسبوع ده عن إيه؟')+'</label>'+
   '</section>'+
 
   '<section class="card">'+
@@ -2115,7 +2299,7 @@ function viewDay(){
   var top = rec.top3.map(function(t,i){
     return '<div class="step'+(t.d?' done':'')+'">'+
       '<button class="check" data-act="dtop-toggle" data-i="'+i+'" aria-pressed="'+(t.d?'true':'false')+'" aria-label="تم"><svg class="ic"><use href="#i-check"/></svg></button>'+
-      '<input class="input" data-path="days.'+k+'.top3.'+i+'.t" value="'+esc(t.t)+'" placeholder="حاجة واحدة مهمة">'+
+      ta('days.'+k+'.top3.'+i+'.t', t.t, 'حاجة واحدة مهمة')+
       '<button class="mini-x" data-act="dtop-del" data-i="'+i+'" aria-label="امسحي"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>'+
     '</div>';
   }).join('');
@@ -2155,7 +2339,7 @@ function viewDay(){
   var sched = rec.sched.map(function(s,i){
     return '<div class="sched-row">'+
       '<input class="input time" data-path="days.'+k+'.sched.'+i+'.time" value="'+esc(s.time)+'" placeholder="09:00" inputmode="numeric" maxlength="5">'+
-      '<input class="input" data-path="days.'+k+'.sched.'+i+'.t" value="'+esc(s.t)+'" placeholder="إيه اللي في الوقت ده">'+
+      ta('days.'+k+'.sched.'+i+'.t', s.t, 'إيه اللي في الوقت ده')+
       '<button class="mini-x" data-act="sched-del" data-i="'+i+'" aria-label="امسحي"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>'+
     '</div>';
   }).join('');
@@ -2450,7 +2634,7 @@ function ramSadaqah(){
   var rows = (state.ramadan.sadaqah||[]).map(function(x, ix){
     var di = ramIndex(dayKeyOf(x.d));
     return '<div class="sad-row">'+
-      '<input class="input" data-path="ramadan.sadaqah.'+ix+'.note" value="'+esc(x.note||'')+'" placeholder="صدقة">'+
+      ta('ramadan.sadaqah.'+ix+'.note', x.note, 'صدقة')+
       '<input class="input num" inputmode="decimal" data-path="ramadan.sadaqah.'+ix+'.amt" value="'+esc(x.amt||'')+'" placeholder="0">'+
       '<button class="mini-x quiet" data-act="ram-sad-del" data-i="'+ix+'" aria-label="امسحي">'+
         '<svg class="ic ic-sm"><use href="#i-trash"/></svg></button>'+
@@ -2498,7 +2682,7 @@ function ramDayView(idx, ph, total){
       ((state.ramadan.customActs&&state.ramadan.customActs.length)? '<div class="steps ram-acts">'+state.ramadan.customActs.map(function(it, ii){
         return '<div class="step'+(w[it.k]?' done':'')+'">'+
           '<button class="check" data-act="ram-tog" data-k="'+it.k+'" aria-pressed="'+(w[it.k]?'true':'false')+'" aria-label="تم"><svg class="ic"><use href="#i-check"/></svg></button>'+
-          '<input class="input" data-path="ramadan.customActs.'+ii+'.t" value="'+esc(it.t)+'" placeholder="اسم العبادة">'+
+          ta('ramadan.customActs.'+ii+'.t', it.t, 'اسم العبادة')+
           '<button class="mini-x quiet" data-act="ram-act-del" data-i="'+ii+'" aria-label="امسحي العبادة"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>'+
         '</div>';
       }).join('')+'</div>' : '')+
