@@ -796,6 +796,7 @@
     </div>
   </div>
   <div id="planCards" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+  <p class="text-[10px] text-slate-500 font-bold text-center leading-relaxed px-2">سعر الإطلاق 149 جنيه لأول 50 مشترك، بعدها 199.</p>
   <div class="card rounded-2xl p-4">
     <h4 class="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
       <i data-lucide="calculator" class="w-4 h-4 text-emerald-500"></i><span>حاسبة الدخل الشهري المتوقع</span>
@@ -1599,8 +1600,8 @@ const OPS_ROLES = ['مصنع / ورشة', 'خامات ومكونات', 'تغلي
 
 const PRICING_PLANS = [
   { id: 'free', name: 'البداية (مجاني)', monthly: 0, badge: '', features: ['مولّد النصوص الأساسي', 'براند واحد فقط', '10 عمليات حفظ', 'بنك الردود الأساسية'], cta: 'الباقة الحالية', highlight: false },
-  { id: 'pro', name: 'برو للتجار', monthly: 149, badge: 'الأكثر طلباً', features: ['توليد وحفظ غير محدود', 'حاسبة التسعير وصافي الربح', 'تقويم مواسم مصر ومنظّم المحتوى', 'محلّل المنافس وروابط التتبع', 'استوديو الفيديو وتصدير الريلز', 'حتى 5 براندات'], cta: 'اشترك شهرياً', highlight: true },
-  { id: 'agency', name: 'الوكالات والفرق', monthly: 399, badge: 'أفضل قيمة', features: ['براندات غير محدودة', 'حسابات متعددة للفريق', 'تصدير خطط العملاء', 'أولوية الدعم والتحديثات', 'قوالب حصرية للمواسم'], cta: 'تواصل للترقية', highlight: false }
+  { id: 'pro', name: 'برو للتجار', monthly: 199, launch: 149, badge: 'الأكثر طلباً', features: ['توليد وحفظ غير محدود', 'حاسبة التسعير وصافي الربح', 'تقويم مواسم مصر ومنظّم المحتوى', 'محلّل المنافس وروابط التتبع', 'استوديو الفيديو وتصدير الريلز', 'حتى 5 براندات'], cta: 'اشترك شهرياً', highlight: true },
+  { id: 'agency', name: 'الوكالات والفرق', monthly: 499, badge: 'أفضل قيمة', features: ['براندات غير محدودة', 'حسابات متعددة للفريق', 'تصدير خطط العملاء', 'أولوية الدعم والتحديثات', 'قوالب حصرية للمواسم'], cta: 'تواصل للترقية', highlight: false }
 ];
 
 const NAV = [
@@ -3260,7 +3261,7 @@ function renderAdmin() {
   document.getElementById('adminGate').classList.toggle('hidden', unlocked);
   document.getElementById('adminPanel').classList.toggle('hidden', !unlocked);
   const sel = document.getElementById('licPlan');
-  if (sel && !sel.options.length) sel.innerHTML = PRICING_PLANS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  if (sel && !sel.options.length) sel.innerHTML = PRICING_PLANS.map(p => `<option value="${p.id}">${p.name}${p.monthly ? ' — ' + p.monthly + ' ج.م/شهر' : ''}</option>`).join('');
   const list = document.getElementById('licList');
   if (!list) return;
   const codes = state.admin.codes || [];
@@ -3307,7 +3308,9 @@ function renderPlans() {
   const pro = Number(document.getElementById('proSlider').value) || 0;
   const ag = Number(document.getElementById('agSlider').value) || 0;
   const mult = yearly ? 0.8 : 1;
-  const m = Math.round((pro * 149 + ag * 399) * mult);
+  const proPrice = (PRICING_PLANS.find(p => p.id === 'pro') || {}).monthly || 0;
+  const agPrice = (PRICING_PLANS.find(p => p.id === 'agency') || {}).monthly || 0;
+  const m = Math.round((pro * proPrice + ag * agPrice) * mult);
   document.getElementById('proLabel').textContent = pro;
   document.getElementById('agLabel').textContent = ag;
   document.getElementById('planRevenue').textContent = m.toLocaleString('en-US') + ' ج.م';
