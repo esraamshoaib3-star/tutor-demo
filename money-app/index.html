@@ -468,7 +468,7 @@ function txRow(x){
   var name = catName(x.type, x.catId, x.catName);
   var h = '<div class="tx">';
   h += '<div class="ic '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+'</div>';
-  h += '<div class="mid"><b>'+esc(name)+'</b><span>'+esc(x.note || dayLabel(x.date))+'</span></div>';
+  h += '<div class="mid"><b>'+esc(name)+'</b><span>'+esc(x.note || '')+'</span></div>';
   h += '<div class="amt '+(isIn?"pos":"neg")+'" dir="ltr">'+(isIn?"+":"-")+num(x.amount)+'</div>';
   h += '<button class="del" data-act="edit" data-id="'+x.id+'" aria-label="تعديل">✎</button>';
   h += '<button class="del" data-act="del" data-id="'+x.id+'" aria-label="حذف">✕</button>';
