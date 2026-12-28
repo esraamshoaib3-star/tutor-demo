@@ -327,7 +327,18 @@ function totals(m){
   }
   return {inc:inc, out:out, net:inc-out};
 }
-function planOf(m){ return state.plans[m] || {}; }
+function planOf(m){
+  var own = state.plans[m];
+  if(own) return own;
+  var keys = Object.keys(state.plans).filter(function(k){ return k < m; }).sort();
+  for(var i = keys.length - 1; i >= 0; i--){
+    var src = state.plans[keys[i]];
+    if(src && (Number(src.target) || Object.keys(src.caps || {}).length)){
+      return {target: src.target, caps: JSON.parse(JSON.stringify(src.caps || {})), inherited: true, from: keys[i]};
+    }
+  }
+  return {};
+}
 function capsOf(m){ var p = planOf(m); return p.caps || {}; }
 function capsTotal(m){
   var c = capsOf(m), s = 0;
@@ -400,6 +411,7 @@ function renderHome(){
     h += '<div class="empty"><p>لسه مفيش خطة للشهر ده. حددي دخل مستهدف أو مبلغ مسموح لكل باب، والتطبيق يقولك إنتي فين.</p>';
     h += '<button class="btn sm" data-act="go" data-route="plan">حددي خطة الشهر</button></div>';
   } else {
+    if(p.inherited) h += '<div class="hint" style="margin:-2px 0 10px">الأرقام دي منقولة من خطة '+monthLabel(p.from)+'. عدّليها براحتك.</div>';
     if(target){
       var r1 = target ? Math.round(t.inc/target*100) : 0;
       h += '<div class="pl"><div class="l1"><span>الدخل المستهدف</span><span dir="ltr">'+num(t.inc)+' / '+num(target)+'</span></div>';
@@ -495,6 +507,7 @@ function renderPlan(){
   var h = "";
 
   h += '<div class="card"><div class="card-h"><h2>دخل الشهر المستهدف</h2></div>';
+  if(p.inherited) h += '<div class="hint" style="margin:-4px 0 10px">الأرقام دي منقولة من خطة '+monthLabel(p.from)+'. أي تعديل هنا بيبقى لشهر '+monthLabel(cur)+' بس.</div>';
   h += '<input class="inp" id="targetInp" inputmode="decimal" placeholder="مثال: 20000" value="'+(p.target? String(p.target) : "")+'">';
   h += '<div class="hint">سيبيها فاضية لو مش عايزة هدف للشهر ده.</div></div>';
 
@@ -504,7 +517,7 @@ function renderPlan(){
   });
   rows.sort(function(a,b){ return (b.cap?1:0)-(a.cap?1:0) || b.sp-a.sp; });
   rows.forEach(function(r){
-    h += '<div class="cap-row"><div class="nm">'+esc(r.name)+'<small>صرفتي '+num(r.sp)+' ج.م</small></div>';
+    h += '<div class="cap-row"><div class="nm">'+esc(r.name)+'<small>'+(r.sp ? 'صرفتي '+num(r.sp)+' ج.م' : 'لسه مصرفتيش')+'</small></div>';
     h += '<input class="cap-inp" data-cap="'+r.id+'" inputmode="decimal" placeholder="0" value="'+(r.cap? String(r.cap):"")+'">';
     h += '<button class="cap-x" data-act="delcat" data-type="out" data-id="'+r.id+'" aria-label="حذف الباب">✕</button></div>';
   });
@@ -566,7 +579,10 @@ function parseNum(v){
   return isFinite(n) ? n : 0;
 }
 function ensurePlan(m){
-  if(!state.plans[m]) state.plans[m] = {target:0, caps:{}};
+  if(!state.plans[m]){
+    var v = planOf(m);
+    state.plans[m] = {target: Number(v.target)||0, caps: JSON.parse(JSON.stringify(v.caps || {}))};
+  }
   if(!state.plans[m].caps) state.plans[m].caps = {};
   return state.plans[m];
 }
