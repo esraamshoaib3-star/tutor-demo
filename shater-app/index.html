@@ -4226,6 +4226,15 @@ function repDrawPage(pageIdx, totalPages, pageRows, logoImg) {
       });
       y += 6;
     });
+
+    y += 14;
+    const summary = 'الخلاصة: صرفت ' + repNum(rep.totalSpend) + ' ' + rep.currency + ' على ' + rep.rows.length + ' إعلان، وجابت ' + repNum(rep.totalMsgs) + ' رسالة بمتوسط ' + (rep.blended ? repNum(rep.blended) : '—') + ' ' + rep.currency + ' للرسالة.';
+    const slines = repWrap(x, summary, REP_W - 2 * REP_M, 15, 600);
+    slines.forEach(ln => {
+      if (y > REP_H - 140) return;
+      repText(x, ln, REP_W - REP_M, y, { size: 15, weight: 600, color: '#475569' });
+      y += 25;
+    });
   }
 
   /* ---- footer ---- */
