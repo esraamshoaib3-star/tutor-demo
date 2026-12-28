@@ -82,7 +82,7 @@ body{
   font-family:var(--ff);font-size:15.5px;line-height:1.65;
   font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;
-  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 18px);
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 30px);
   overflow-x:hidden;
 }
 h1,h2,h3,h4,p,figure{margin:0}
@@ -209,7 +209,11 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 8px;display:block}
 .goal{border:1px solid var(--line-2);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
 .goal:last-of-type{margin-bottom:0}
 .goal-top{display:flex;gap:6px;align-items:center}
-.goal-title{flex:1;border:0;background:transparent;font-size:15.5px;font-weight:600;padding:4px 2px;min-width:0}
+.goal-title{flex:1;border:0;background:transparent;font:inherit;font-size:15.5px;font-weight:600;line-height:1.5;
+  padding:4px 2px;min-width:0;width:100%;resize:none;overflow:hidden;display:block;word-break:break-word}
+.goal-top{align-items:flex-start}
+.goal-top .mini-x{margin-top:2px}
+.steps-empty{font-size:12.5px;color:var(--muted);padding:2px 4px 4px;margin:0}
 .goal-title:focus{outline:0;border-bottom:1px solid var(--accent-2)}
 .bar{height:5px;border-radius:99px;background:var(--line-2);overflow:hidden;margin:9px 0 10px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
@@ -1073,6 +1077,7 @@ function render(opts){
   var side = $('#side'); if(side) side.innerHTML = sideHTML();
   $('#sheet').innerHTML = ui.sheet? sheetHTML() : '';
   if(ui.view==='board') boardHydrate();
+  growAllGoalTitles();
   if(ui.focus){
     var el = document.querySelector('[data-path="'+ui.focus+'"]');
     if(el){ el.focus(); if(el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); }
@@ -1099,11 +1104,24 @@ function sideHTML(){
     '<div class="side-foot">بياناتك محفوظة على جهازك بس.<br>مفيش حساب ومفيش إنترنت.</div>';
 }
 
+
+/* عنوان الهدف: بيكبر لسطرين وتلاتة بدل ما يتقطع */
+function growGoalTitle(el){
+  if(!el || !el.style) return;
+  el.style.height='auto';
+  el.style.height=(el.scrollHeight||0)+'px';
+}
+function growAllGoalTitles(){
+  var els = document.querySelectorAll('textarea.goal-title');
+  for(var i=0;i<els.length;i++) growGoalTitle(els[i]);
+}
+
 /* ---------- أحداث ---------- */
 document.addEventListener('input', function(e){
   var t = e.target;
   var p = t.getAttribute && t.getAttribute('data-path');
   if(!p) return;
+  if(t.classList && t.classList.contains('goal-title')) growGoalTitle(t);
   sp(p, t.value);
   saveSoon();
   if(p.indexOf('.review')>-1 || p.indexOf('.income')>-1 || p.indexOf('.expenses')>-1) updateBudget();
@@ -1505,14 +1523,15 @@ function goalHTML(g, i){
       '<button class="mini-x quiet" data-act="step-del" data-g="'+idx+'" data-s="'+si+'" aria-label="امسحي الخطوة"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>'+
     '</div>';
   }).join('');
+  var stepsBody = steps || '<p class="steps-empty">لسه مفيش خطوات — اضغطي + خطوة</p>';
   return '<div class="goal">'+
     '<div class="goal-top">'+
-      '<input class="goal-title" data-path="year.goals.'+idx+'.t" value="'+esc(g.t)+'" placeholder="اكتبي الهدف">'+
+      '<textarea class="goal-title" rows="1" data-path="year.goals.'+idx+'.t" placeholder="اكتبي الهدف">'+esc(g.t)+'</textarea>'+
       '<button class="mini-x" data-act="goal-del" data-i="'+idx+'" aria-label="امسحي الهدف"><svg class="ic ic-xs"><use href="#i-trash"/></svg></button>'+
     '</div>'+
     '<div class="bar"><i style="width:'+p.pct+'%"></i></div>'+
     '<div class="bar-meta"><span>'+p.done+' من '+p.total+' خطوات</span><span>'+p.pct+'%</span></div>'+
-    '<div class="steps">'+steps+'</div>'+
+    '<div class="steps">'+stepsBody+'</div>'+
     '<button class="add" data-act="step-add" data-g="'+idx+'"><svg class="ic"><use href="#i-plus"/></svg> خطوة</button>'+
   '</div>';
 }
