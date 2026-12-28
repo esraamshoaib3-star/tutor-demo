@@ -1,5 +1,5 @@
 /* الأجندة القضائية 2027 — عامل الخدمة: التطبيق يفتح من غير إنترنت */
-var CACHE = 'agenda-2027-v2';
+var CACHE = 'agenda-2027-v3';
 var ASSETS = [
   './',
   './fonts/cairo-400-arabic.woff2',
