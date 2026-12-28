@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B8E78" />
+  <meta name="description" content="سكينة — منصة وتطبيق ويب تقدمي (PWA) للكوتشينج والاستشارات النفسية: مساحة العميل ولوحة تحكم الكوتش." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="سكينة" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>سكينة | منصة الكوتشينج والاستشارات النفسية</title>
+  <style>
+    /* Fonts: self-hosted, no Google Fonts */
+    @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/cairo-var-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/cairo-var-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/tajawal-400-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/tajawal-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/tajawal-500-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/tajawal-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/tajawal-700-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/tajawal-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    :root {
+      --bg-warm: #FAF8F4;
+      --bg-soft: #F3EFE8;
+      --surface: #FFFFFF;
+      --surface-tint: #F4F7F4;
+      --sage-50: #EDF3EE;
+      --sage-100: #DCE7DE;
+      --sage-200: #BFD1C2;
+      --sage-400: #87A692;
+      --sage-500: #6B8E78;
+      --sage-600: #557661;
+      --sage-700: #415C4B;
+      --sand-100: #F4ECE1;
+      --sand-300: #DFCBB4;
+      --sand-600: #9C7853;
+      --text-main: #2A332D;
+      --text-muted: #66736A;
+      --text-light: #8B968E;
+      --border-soft: #E8E3DA;
+      --border-sage: #D6E1D8;
+      --status-confirmed-bg: #E6F2EA;
+      --status-confirmed-text: #2B6540;
+      --status-pending-bg: #FCF3E1;
+      --status-pending-text: #9C6413;
+      --status-done-bg: #EFECE6;
+      --status-done-text: #59544C;
+      --lock-bg: #F6F0EA;
+      --lock-text: #7A5434;
+      --shadow-sm: 0 2px 10px rgba(42, 51, 45, 0.04);
+      --shadow-md: 0 8px 28px -6px rgba(65, 92, 75, 0.08), 0 2px 8px rgba(42, 51, 45, 0.03);
+      --shadow-lg: 0 16px 40px -8px rgba(42, 51, 45, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-full: 999px;
+      --sidebar-w: 272px;
+      --bottom-nav-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 10% 0%, rgba(107, 142, 120, 0.08), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 95%, rgba(217, 197, 178, 0.14), transparent 55%);
+      background-attachment: fixed;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--sage-500);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar (RTL: fixed on right) */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-left: 1px solid var(--border-soft);
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      box-shadow: -4px 0 24px rgba(42, 51, 45, 0.025);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sage-500), var(--sage-700));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(85, 118, 97, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--sage-700);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Role Switcher */
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .role-btn.active {
+      background: var(--surface);
+      color: var(--sage-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-light);
+      padding: 0 12px 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      text-align: right;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--sage-50);
+      color: var(--sage-700);
+    }
+
+    .nav-item.active {
+      background: var(--sage-50);
+      color: var(--sage-700);
+      font-weight: 700;
+      box-shadow: inset -3px 0 0 var(--sage-500);
+    }
+
+    .nav-item .nav-badge {
+      margin-right: auto;
+      background: var(--sage-500);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 14px;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-sage);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--sage-700);
+      font-weight: 500;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4E9A68;
+      box-shadow: 0 0 0 3px rgba(78, 154, 104, 0.18);
+      flex-shrink: 0;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      background: var(--sage-100);
+      color: var(--sage-700);
+      border: 1px solid var(--sage-200);
+    }
+
+    .avatar.warm {
+      background: var(--sand-100);
+      color: var(--sand-600);
+      border-color: var(--sand-300);
+    }
+
+    .profile-mini-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-mini-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-mini-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(250, 248, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mobile-brand .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+    }
+
+    .mobile-brand .brand-title {
+      font-size: 1.05rem;
+    }
+
+    .mobile-role-switcher {
+      display: flex;
+      background: var(--bg-soft);
+      padding: 3px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-soft);
+    }
+
+    .mobile-role-switcher .role-btn {
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-soft);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 45;
+      box-shadow: 0 -4px 20px rgba(42, 51, 45, 0.05);
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .bottom-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--sage-700);
+      font-weight: 700;
+      background: var(--sage-50);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      padding: 28px 34px 48px;
+      max-width: 1180px;
+      width: calc(100% - var(--sidebar-w));
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sage-600);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--sage-500);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(107, 142, 120, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-600);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--sage-700);
+      border: 1px solid var(--border-sage);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--sage-50);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .btn-whatsapp {
+      background: #E8F5EE;
+      color: #1F7A45;
+      border: 1px solid #C8E5D4;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: #D5EEDF;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-client-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Calm Quote Banner */
+    .serene-banner {
+      background: linear-gradient(125deg, #EFF4F0 0%, #F7F2EA 100%);
+      border: 1px solid var(--border-sage);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .serene-quote {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--sage-700);
+      line-height: 1.55;
+    }
+
+    .serene-quote-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .serene-badge {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sage-700);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mood Tracker */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mood-btn {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--sage-400);
+      background: var(--sage-50);
+      transform: translateY(-2px);
+    }
+
+    .mood-btn.selected {
+      background: var(--sage-50);
+      border-color: var(--sage-500);
+      box-shadow: 0 4px 12px rgba(107, 142, 120, 0.16);
+    }
+
+    .mood-emoji {
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .mood-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .mood-btn.selected .mood-label {
+      color: var(--sage-700);
+    }
+
+    .textarea, .input, .select {
+      width: 100%;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .textarea:focus, .input:focus, .select:focus {
+      background: var(--surface);
+      border-color: var(--sage-500);
+      outline: none;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .mood-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mood-log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .mood-log-emoji {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .mood-log-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .mood-log-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--sage-700);
+    }
+
+    .mood-log-date {
+      font-size: 0.76rem;
+      color: var(--text-light);
+    }
+
+    .mood-log-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Habits Checklist */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      margin-bottom: 7px;
+      font-weight: 700;
+      color: var(--sage-700);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage-400), var(--sage-600));
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+
+    .habit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .habit-item:hover {
+      border-color: var(--sage-200);
+    }
+
+    .habit-item.completed {
+      background: var(--sage-50);
+      border-color: var(--border-sage);
+    }
+
+    .habit-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--sage-400);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+
+    .habit-item.completed .habit-check {
+      background: var(--sage-500);
+      border-color: var(--sage-500);
+    }
+
+    .habit-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .habit-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .habit-item.completed .habit-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .habit-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .habit-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Package Tracker & Sessions */
+    .package-card {
+      background: linear-gradient(135deg, #4A6554 0%, #6B8E78 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package-card::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      left: -60px;
+      bottom: -80px;
+      pointer-events: none;
+    }
+
+    .package-card .card-desc {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .package-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .package-count {
+      font-family: 'Cairo', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .package-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .session-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .session-dot.done {
+      background: #fff;
+      color: var(--sage-700);
+      border-color: #fff;
+    }
+
+    .session-dot.next {
+      border-style: dashed;
+      border-color: #FCE9CE;
+      color: #FCE9CE;
+    }
+
+    .upcoming-box {
+      background: var(--sage-50);
+      border: 1px solid var(--border-sage);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .zoom-url {
+      font-size: 0.84rem;
+      color: var(--sage-700);
+      font-weight: 500;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    /* Library & Homework */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--sage-400);
+      color: var(--sage-700);
+    }
+
+    .pill.active {
+      background: var(--sage-500);
+      color: #fff;
+      border-color: var(--sage-500);
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resource-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .resource-icon.pdf {
+      background: #F4ECE1;
+      color: #966B43;
+    }
+
+    .resource-icon.journal {
+      background: #EDF3EE;
+      color: #4A6554;
+    }
+
+    .resource-icon.audio {
+      background: #E8F0F3;
+      color: #3D6B7D;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-confirmed {
+      background: var(--status-confirmed-bg);
+      color: var(--status-confirmed-text);
+    }
+
+    .tag-pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+    }
+
+    .tag-completed {
+      background: var(--status-done-bg);
+      color: var(--status-done-text);
+    }
+
+    .tag-confidential {
+      background: var(--lock-bg);
+      color: var(--lock-text);
+      border: 1px solid #E5D4C1;
+    }
+
+    .tag-session {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .audio-player-bar {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage-500);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover {
+      background: var(--sage-600);
+    }
+
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      direction: ltr;
+    }
+
+    /* Coach Dashboard Stats */
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: var(--sage-50);
+      color: var(--sage-700);
+      flex-shrink: 0;
+    }
+
+    .stat-icon.warm {
+      background: var(--sand-100);
+      color: var(--sand-600);
+    }
+
+    .stat-value {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stat-delta {
+      font-size: 0.75rem;
+      color: var(--status-confirmed-text);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Appointments List */
+    .appointment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .appointment-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 16px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+      transition: border-color 0.2s;
+    }
+
+    .appointment-row:hover {
+      border-color: var(--sage-200);
+    }
+
+    .appointment-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .appointment-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .appointment-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .appointment-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Client Cards in Coach View */
+    .client-card {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .client-card:hover {
+      border-color: var(--sage-400);
+      transform: translateY(-2px);
+    }
+
+    .client-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 42, 37, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-soft);
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .note-item {
+      background: var(--lock-bg);
+      border: 1px solid #E8D9C8;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .note-item-date {
+      font-size: 0.74rem;
+      color: var(--lock-text);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .note-item-text {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--sage-700);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* Helpers */
+    .view-section {
+      display: none;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 16px 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .code-snippet {
+      background: #2A332D;
+      color: #DCE7DE;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-client-main {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-header {
+        display: flex;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .main-content {
+        margin-right: 0;
+        width: 100%;
+        padding: 18px 16px calc(var(--bottom-nav-h) + 28px);
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .mood-grid {
+        gap: 6px;
+      }
+      .mood-btn {
+        padding: 10px 4px;
+      }
+      .mood-emoji {
+        font-size: 1.45rem;
+      }
+      .mood-label {
+        font-size: 0.72rem;
+      }
+      .serene-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 18px;
+      }
+      .toast-container {
+        bottom: calc(var(--bottom-nav-h) + 14px);
+        left: 16px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar (RTL Right) -->
+    <aside class="sidebar" aria-label="القائمة الجانبية">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4-4 7-8.5 7-13a7 7 0 0 0-14 0c0 4.5 3 9 7 13Z"/>
+            <path d="M12 9v8"/>
+            <path d="M9.5 13.5 12 11l2.5 2.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">سكينة</div>
+          <div class="brand-sub">للكوتشينج والاستشارات النفسية</div>
+        </div>
+      </div>
+
+      <div class="role-switcher" role="tablist" aria-label="التبديل بين مساحة العميل ولوحة الكوتش">
+        <button class="role-btn active" id="roleClientDesktop" data-role="client" role="tab" aria-selected="true">مساحة العميل</button>
+        <button class="role-btn" id="roleCoachDesktop" data-role="coach" role="tab" aria-selected="false">لوحة الكوتش</button>
+      </div>
+
+      <div class="nav-section-label" id="sidebarNavLabel">أقسام مساحة العميل</div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="sync-pill" id="openStorageModalBtn" type="button" title="عرض بنية التخزين وربط Supabase/Firebase">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>تخزين محلي جاهز للمزامنة</span>
+        </button>
+
+        <div class="profile-mini" id="profileMini">
+          <div class="avatar" id="profileAvatar">س</div>
+          <div class="profile-mini-info">
+            <div class="profile-mini-name" id="profileName">سلمى محمود</div>
+            <div class="profile-mini-role" id="profileRole">عميلة • باقة التوازن النفسي</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c4-4 7-8.5 7-13a7 7 0 0 0-14 0c0 4.5 3 9 7 13Z"/>
+              <path d="M12 9v8"/>
+            </svg>
+          </div>
+          <div class="brand-title">سكينة</div>
+        </div>
+
+        <div class="mobile-role-switcher" role="tablist" aria-label="تبديل العرض">
+          <button class="role-btn active" id="roleClientMobile" data-role="client" role="tab" aria-selected="true">العميل</button>
+          <button class="role-btn" id="roleCoachMobile" data-role="coach" role="tab" aria-selected="false">الكوتش</button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- CLIENT VIEW 1: Daily Mood & Habit Tracker -->
+        <section class="view-section active" id="view-client-tracker">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">🌿 مساحة العميل • اليوم</div>
+              <h1 class="page-title">أهلاً بكِ يا سلمى، كيف تشعرين اليوم؟</h1>
+              <p class="page-subtitle" id="todayDateLabel">الاثنين، 28 ديسمبر 2026</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary btn-sm" id="btnResetDemoData" type="button">استعادة البيانات التجريبية</button>
+            </div>
+          </div>
+
+          <div class="serene-banner">
+            <div>
+              <div class="serene-quote">«التعافي ليس سباقاً، بل خطوات صغيرة هادئة تُؤخذ بلطف نحو نفسك.»</div>
+              <div class="serene-quote-sub">تذكير لطيف من الكوتش: دقيقتان من التنفس العميق تصنعان فارقاً كبيراً في يومك.</div>
+            </div>
+            <div class="serene-badge" id="streakBadge">سلسلة التزام: 4 أيام</div>
+          </div>
+
+          <div class="grid-client-main">
+            <!-- Mood Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">متابعة المزاج اليومي</h2>
+                  <p class="card-desc">اختاري الحالة الأقرب لمشاعرك الآن وأضيفي ملاحظة قصيرة إن رغبتِ</p>
+                </div>
+              </div>
+
+              <div class="mood-grid" id="moodOptions" role="radiogroup" aria-label="اختر مزاجك اليوم"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="moodNoteInput">ملاحظة اختيارية عن مشاعرك</label>
+                <textarea id="moodNoteInput" class="textarea" placeholder="مثال: شعرت بهدوء أكثر بعد جلسة التنفس الصباحية..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="saveMoodBtn" type="button" style="width:100%;">
+                <span>حفظ تسجيل المزاج اليوم</span>
+              </button>
+
+              <div class="divider"></div>
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3 class="card-title" style="font-size:0.98rem;">آخر تسجيلاتك</h3>
+                <span class="card-desc" id="moodCountLabel">0 تسجيل</span>
+              </div>
+              <div class="mood-history-list" id="moodHistoryList"></div>
+            </div>
+
+            <!-- Habits Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">عاداتي وتماريني اليومية</h2>
+                  <p class="card-desc">الممارسات الموصى بها بعد جلستك الأخيرة</p>
+                </div>
+              </div>
+
+              <div class="progress-wrap">
+                <div class="progress-top">
+                  <span>تقدمك اليوم</span>
+                  <span id="habitProgressText">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="habitProgressFill" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="habit-list" id="habitList"></div>
+
+              <form class="habit-add-row" id="addHabitForm">
+                <input type="text" id="newHabitInput" class="input" placeholder="أضيفي عادة لطيفة جديدة..." />
+                <button type="submit" class="btn btn-secondary btn-sm">إضافة</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENT VIEW 2: Sessions & Package Tracker -->
+        <section class="view-section" id="view-client-sessions">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">📅 مساحة العميل • الجلسات</div>
+              <h1 class="page-title">جلساتي ومتابعة الباقة</h1>
+              <p class="page-subtitle">تابعي رصيد جلساتك، موعد الجلسة القادمة، وشاركي تأملك قبل اللقاء</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px;">
+            <!-- Package Tracker -->
+            <div class="card package-card">
+              <div class="card-header" style="margin-bottom:6px;">
+                <div>
+                  <h2 class="card-title" style="color:#fff;">باقة التوازن النفسي</h2>
+                  <p class="card-desc">4 جلسات فردية × 60 دقيقة • متابعة أسبوعية</p>
+                </div>
+                <span class="tag" style="background:rgba(255,255,255,0.2); color:#fff;" id="packageStatusBadge">نشطة</span>
+              </div>
+
+              <div class="package-stats">
+                <div>
+                  <div class="package-count" id="packageCountText">2 من 4</div>
+                  <div class="card-desc">جلسات مكتملة (متبقي <span id="packageRemainingNum">2</span> جلسات)</div>
+                </div>
+                <div class="package-dots" id="packageDots" aria-label="تقدم الباقة"></div>
+              </div>
+
+              <div class="progress-track" style="background:rgba(255,255,255,0.22);">
+                <div class="progress-fill" id="packageProgressFill" style="background:#fff; width:50%;"></div>
+              </div>
+            </div>
+
+            <!-- Upcoming Session -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:12px;">
+                <h2 class="card-title">الجلسة القادمة</h2>
+                <span class="tag tag-confirmed">مؤكدة</span>
+              </div>
+
+              <div class="upcoming-box">
+                <div>
+                  <div style="font-weight:700; font-size:1.05rem; color:var(--sage-700);">الجلسة الثالثة: إدارة القلق والحدود الشخصية</div>
+                  <div style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">
+                    الأربعاء، 30 ديسمبر 2026 • الساعة 7:00 مساءً بتوقيت القاهرة (60 دقيقة)
+                  </div>
+                </div>
+
+                <div class="zoom-row">
+                  <div>
+                    <div style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">رابط جلسة Zoom</div>
+                    <div class="zoom-url" id="zoomLinkText">https://zoom.us/j/842-9104-5532</div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary btn-sm" id="copyZoomBtn" type="button">نسخ الرابط</button>
+                    <button class="btn btn-primary btn-sm" id="openZoomPreviewBtn" type="button">انضمام</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-client-main">
+            <!-- Pre-session Reflection Form -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">نموذج التأمل قبل الجلسة</h2>
+                  <p class="card-desc">يساعدنا هذا التأمل السريع في استثمار وقت الجلسة بأفضل صورة</p>
+                </div>
+                <span class="tag tag-session" id="reflectionSavedTag">لم يُحفظ بعد</span>
+              </div>
+
+              <form id="reflectionForm">
+                <div class="form-group">
+                  <label class="form-label" for="refFeeling">1. كيف تصفين مشاعرك الغالبة خلال هذا الأسبوع؟</label>
+                  <textarea id="refFeeling" class="textarea" placeholder="اكتبي باختصار ما لاحظته في مزاجك وطاقتك..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="refTopic">2. ما الموضوع الأهم الذي تودين التركيز عليه في الجلسة القادمة؟</label>
+                  <input id="refTopic" type="text" class="input" placeholder="مثال: وضع حدود واضحة في بيئة العمل دون شعور بالذنب" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="refChallenges">3. هل واجهتِ أي تحدٍ في تطبيق تمارين الجلسة السابقة؟</label>
+                  <textarea id="refChallenges" class="textarea" placeholder="لا بأس إن لم تطبقي كل شيء — شاركيني ما ساعدك وما صعُب عليك..."></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">حفظ نموذج ما قبل الجلسة</button>
+              </form>
+            </div>
+
+            <!-- Past Sessions -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">سجل الجلسات السابقة</h2>
+              </div>
+              <div class="appointment-list" id="clientPastSessionsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENT VIEW 3: Homework & Library -->
+        <section class="view-section" id="view-client-library">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">📚 مساحة العميل • المكتبة</div>
+              <h1 class="page-title">المهام والمكتبة العلاجية</h1>
+              <p class="page-subtitle">أدلة PDF، أسئلة التدوين والتأمل، والتمارين الصوتية المخصصة لكِ بعد كل جلسة</p>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="libraryFilters" role="tablist" aria-label="تصفية محتوى المكتبة">
+            <button class="pill active" data-filter="all">الكل</button>
+            <button class="pill" data-filter="pdf">أدلة PDF</button>
+            <button class="pill" data-filter="journal">أسئلة التدوين</button>
+            <button class="pill" data-filter="audio">تمارين صوتية</button>
+          </div>
+
+          <div class="grid-3" id="libraryGrid"></div>
+        </section>
+
+        <!-- COACH VIEW 1: Overview & Appointments -->
+        <section class="view-section" id="view-coach-overview">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">🩺 لوحة تحكم الكوتش • النظرة العامة</div>
+              <h1 class="page-title">صباح الخير، د. ندى الخطيب</h1>
+              <p class="page-subtitle">ملخص العملاء، مواعيد هذا الأسبوع، وحالة المدفوعات</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary btn-sm" id="openNewApptModalBtn" type="button">+ إضافة موعد جديد</button>
+            </div>
+          </div>
+
+          <!-- KPI Stats -->
+          <div class="grid-3" style="margin-bottom:22px;" id="coachStatsGrid"></div>
+
+          <!-- Appointments List -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">قائمة المواعيد</h2>
+                <p class="card-desc">يمكنك تأكيد المواعيد، إتمام الجلسات، أو التواصل السريع عبر واتساب</p>
+              </div>
+              <div class="filter-pills" id="appointmentFilters" style="margin-bottom:0;">
+                <button class="pill active" data-status="all">الكل</button>
+                <button class="pill" data-status="confirmed">مؤكد</button>
+                <button class="pill" data-status="pending">بانتظار الدفع</button>
+                <button class="pill" data-status="completed">مكتمل</button>
+              </div>
+            </div>
+
+            <div class="appointment-list" id="appointmentsList"></div>
+          </div>
+        </section>
+
+        <!-- COACH VIEW 2: Client Management -->
+        <section class="view-section" id="view-coach-clients">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">👥 لوحة تحكم الكوتش • إدارة العملاء</div>
+              <h1 class="page-title">ملفات العملاء والملاحظات الخاصة</h1>
+              <p class="page-subtitle">تابعي رصيد باقات كل عميل ودوّني ملاحظات الجلسات السرية بأمان</p>
+            </div>
+            <div class="header-actions">
+              <input type="search" id="clientSearchInput" class="input" placeholder="ابحثي باسم العميل..." style="width:240px; max-width:100%;" />
+            </div>
+          </div>
+
+          <div class="serene-banner" style="padding:14px 18px; background:var(--lock-bg); border-color:#E5D4C1;">
+            <div style="display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--lock-text); font-weight:700;">
+              <span>🔒</span>
+              <span>الملاحظات الخاصة سرية تماماً وتظهر في لوحة تحكم الكوتش فقط، ولا تُشارك أبداً مع العميل.</span>
+            </div>
+          </div>
+
+          <div class="grid-3" id="coachClientsGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="التنقل السفلي"></nav>
+
+  <!-- Generic Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="card-title" id="modalTitle">تفاصيل</h2>
+          <p class="card-desc" id="modalSubtitle"></p>
+        </div>
+        <button class="close-btn" id="modalCloseBtn" type="button" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+
+    /**
+     * StorageAdapter — Abstraction layer over LocalStorage.
+     * Structured with clean method boundaries so swapping to Supabase/Firebase later
+     * only requires replacing loadState() and saveState() implementations.
+     */
+    const STORAGE_KEY = "sakeena_pwa_state_v1";
+
+    const DEFAULT_STATE = {
+      activeRole: "client",
+      activeClientTab: "client-tracker",
+      activeCoachTab: "coach-overview",
+      moodLogs: [
+        {
+          id: "m1",
+          moodKey: "calm",
+          emoji: "🌿",
+          label: "هادئ ومرتاح",
+          note: "بدأت يومي بـ 5 دقائق تنفس عميق وشعرت بوضوح ذهني رائع.",
+          dateLabel: "الأحد، 27 ديسمبر 2026 • 9:15 ص"
+        },
+        {
+          id: "m2",
+          moodKey: "neutral",
+          emoji: "😐",
+          label: "متزن / عادي",
+          note: "يوم عمل مزدحم قليلاً لكنني التزمت باستراحة قصيرة منتصف اليوم.",
+          dateLabel: "السبت، 26 ديسمبر 2026 • 8:40 م"
+        }
+      ],
+      habits: [
+        { id: "h1", title: "تمرين التنفس الهادئ (4-7-8)", meta: "5 دقائق صباحاً لتهدئة الجهاز العصبي", completed: true },
+        { id: "h2", title: "تدوين 3 أشياء أشعر بالامتنان لها", meta: "قبل النوم في دفتر التدوين", completed: false },
+        { id: "h3", title: "مشي هادئ بدون هاتف", meta: "20 دقيقة في الهواء الطلق", completed: true },
+        { id: "h4", title: "وضع حدود رقمية قبل النوم", meta: "إبعاد الشاشات قبل النوم بـ 45 دقيقة", completed: false },
+        { id: "h5", title: "شرب الماء بانتظام", meta: "8 أكواب على مدار اليوم", completed: false }
+      ],
+      reflection: {
+        feeling: "",
+        topic: "",
+        challenges: "",
+        savedAt: ""
+      },
+      journalAnswers: {
+        j1: "",
+        j2: ""
+      },
+      library: [
+        {
+          id: "r1",
+          type: "pdf",
+          sessionTag: "بعد الجلسة 1",
+          title: "دليل إدارة القلق والتفكير الزائد",
+          desc: "خطوات عملية لطيفة لفصل الحقائق عن السيناريوهات المتوقعة وتهدئة التوتر اليومي.",
+          meta: "PDF • 12 صفحة",
+          content: "يحتوي هذا الدليل على 4 محاور أساسية:\n1. التعرف على محفزات القلق الجسدية والفكرية.\n2. تقنية التثبيت الحسي (5-4-3-2-1) عند الشعور بالضغط.\n3. جدول إعادة صياغة الأفكار التلقائية.\n4. روتين مسائي بسيط يهيئ العقل للنوم العميق."
+        },
+        {
+          id: "r2",
+          type: "journal",
+          sessionTag: "بعد الجلسة 2",
+          title: "أسئلة تأمل: رسم الحدود الصحية",
+          desc: "أجيبي عن السؤال التالي بهدوء: أين تشعرين أنكِ تستنزفين طاقتك في إرضاء الآخرين؟",
+          meta: "تدوين شخصي • يُحفظ تلقائياً",
+          journalId: "j1"
+        },
+        {
+          id: "r3",
+          type: "audio",
+          sessionTag: "بعد الجلسة 1",
+          title: "تمرين الاسترخاء التنفسي العميق",
+          desc: "توجيه صوتي هادئ لمدة 3 دقائق لمساعدتك على الاسترخاء وخفض التوتر.",
+          meta: "صوت إرشادي • 3:00 د",
+          durationSec: 180
+        },
+        {
+          id: "r4",
+          type: "pdf",
+          sessionTag: "بعد الجلسة 2",
+          title: "ورقة عمل: دائرة التحكم والتأثير",
+          desc: "تمرين بصري يساعدك في توجيه طاقتك نحو ما تستطيعين تغييره فعلاً.",
+          meta: "PDF • 4 صفحات",
+          content: "ارسمي دائرتين متداخلتين:\n• الدائرة الداخلية (ما أتحكم به): ردود أفعالي، حدودي، حديثي مع نفسي، روتيني اليومي.\n• الدائرة الخارجية (خارج تحكمي): آراء الآخرين، الماضي، ردود أفعالهم.\nاختاري أمراً واحداً من الدائرة الداخلية للتركيز عليه هذا الأسبوع."
+        },
+        {
+          id: "r5",
+          type: "journal",
+          sessionTag: "تحضير للجلسة 3",
+          title: "رسالة لطف لنفسي",
+          desc: "لو كانت صديقتك المقربة تمر بما تمرين به الآن، ماذا كنتِ ستقولين لها؟",
+          meta: "تدوين شخصي • يُحفظ تلقائياً",
+          journalId: "j2"
+        },
+        {
+          id: "r6",
+          type: "audio",
+          sessionTag: "بعد الجلسة 2",
+          title: "تأمل تصفية الذهن قبل النوم",
+          desc: "موجة صوتية ناعمة مع إرشاد تنفسي لإرخاء الكتفين والفك قبل النوم.",
+          meta: "صوت إرشادي • 5:00 د",
+          durationSec: 300
+        }
+      ],
+      clients: [
+        {
+          id: "c1",
+          name: "سلمى محمود",
+          phone: "201012345678",
+          packageName: "باقة التوازن النفسي",
+          completedSessions: 2,
+          totalSessions: 4,
+          nextSession: "الأربعاء 30 ديسمبر • 7:00 م",
+          status: "نشط",
+          moodSnapshot: "تحسن ملحوظ في الهدوء الصباحي",
+          notes: [
+            { id: "n1", date: "23 ديسمبر 2026", text: "أظهرت وعياً عالياً تجاه أنماط إرضاء الآخرين في العمل. تم الاتفاق على تجربة جملة اعتذار لطيفة واحدة هذا الأسبوع." },
+            { id: "n2", date: "16 ديسمبر 2026", text: "تركيز الجلسة الأولى على تنظيم النوم والتنفس 4-7-8. يُنصح بالمتابعة حول التوتر المسائي في الجلسة القادمة." }
+          ]
+        },
+        {
+          id: "c2",
+          name: "كريم عبد الرحمن",
+          phone: "201123456789",
+          packageName: "باقة إدارة ضغوط العمل",
+          completedSessions: 3,
+          totalSessions: 6,
+          nextSession: "الخميس 31 ديسمبر • 5:30 م",
+          status: "نشط",
+          moodSnapshot: "مستقر مع تحديات في تنظيم الوقت",
+          notes: [
+            { id: "n3", date: "24 ديسمبر 2026", text: "يعاني من صعوبة في إغلاق البريد الإلكتروني بعد السابعة مساءً. بدأ تطبيق قاعدة الفصل بين العمل والمنزل." }
+          ]
+        },
+        {
+          id: "c3",
+          name: "مريم حسن",
+          phone: "201234567890",
+          packageName: "باقة الثقة وبناء الذات",
+          completedSessions: 1,
+          totalSessions: 4,
+          nextSession: "الجمعة 1 يناير • 4:00 م",
+          status: "نشط",
+          moodSnapshot: "متحمسة للخطة الأسبوعية",
+          notes: [
+            { id: "n4", date: "22 ديسمبر 2026", text: "جلسة استكشافية ممتازة. الهدف الرئيسي: تقليل النقد الذاتي الداخلي وبناء روتين يومي واقعي." }
+          ]
+        },
+        {
+          id: "c4",
+          name: "عمر الشافعي",
+          phone: "201555123456",
+          packageName: "جلسة استشارية فردية",
+          completedSessions: 0,
+          totalSessions: 1,
+          nextSession: "السبت 2 يناير • 8:00 م",
+          status: "بانتظار التأكيد",
+          moodSnapshot: "جلسة أولى",
+          notes: [
+            { id: "n5", date: "28 ديسمبر 2026", text: "أبدى رغبة في مناقشة قلق اتخاذ القرارات المهنية الجديدة." }
+          ]
+        }
+      ],
+      appointments: [
+        {
+          id: "a1",
+          clientId: "c1",
+          clientName: "سلمى محمود",
+          phone: "201012345678",
+          title: "الجلسة 3 • إدارة القلق والحدود الشخصية",
+          date: "الأربعاء، 30 ديسمبر 2026",
+          time: "7:00 م",
+          price: 900,
+          status: "confirmed"
+        },
+        {
+          id: "a2",
+          clientId: "c2",
+          clientName: "كريم عبد الرحمن",
+          phone: "201123456789",
+          title: "الجلسة 4 • التوازن بين العمل والحياة",
+          date: "الخميس، 31 ديسمبر 2026",
+          time: "5:30 م",
+          price: 900,
+          status: "pending"
+        },
+        {
+          id: "a3",
+          clientId: "c3",
+          clientName: "مريم حسن",
+          phone: "201234567890",
+          title: "الجلسة 2 • تفكيك النقد الذاتي",
+          date: "الجمعة، 1 يناير 2027",
+          time: "4:00 م",
+          price: 850,
+          status: "confirmed"
+        },
+        {
+          id: "a4",
+          clientId: "c4",
+          clientName: "عمر الشافعي",
+          phone: "201555123456",
+          title: "جلسة استشارية أولى",
+          date: "السبت، 2 يناير 2027",
+          time: "8:00 م",
+          price: 1100,
+          status: "pending"
+        },
+        {
+          id: "a5",
+          clientId: "c1",
+          clientName: "سلمى محمود",
+          phone: "201012345678",
+          title: "الجلسة 2 • الوعي بالاحتياجات والحدود",
+          date: "الأربعاء، 23 ديسمبر 2026",
+          time: "7:00 م",
+          price: 900,
+          status: "completed"
+        },
+        {
+          id: "a6",
+          clientId: "c2",
+          clientName: "كريم عبد الرحمن",
+          phone: "201123456789",
+          title: "الجلسة 3 • إدارة طاقة التركيز",
+          date: "الخميس، 24 ديسمبر 2026",
+          time: "5:30 م",
+          price: 900,
+          status: "completed"
+        }
+      ]
+    };
+
+    const StorageAdapter = {
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return { ...structuredClone(DEFAULT_STATE), ...parsed };
+        } catch (err) {
+          return structuredClone(DEFAULT_STATE);
+        }
+      },
+      save(nextState) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        } catch (err) {
+          // Safe fallback in restricted iframe / private mode
+        }
+      },
+      reset() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        return structuredClone(DEFAULT_STATE);
+      }
+    };
+
+    const MOODS = [
+      { key: "calm", emoji: "🌿", label: "هادئ ومرتاح" },
+      { key: "happy", emoji: "😊", label: "سعيد ومتفائل" },
+      { key: "neutral", emoji: "😐", label: "متزن / عادي" },
+      { key: "anxious", emoji: "😟", label: "قلق أو متوتر" },
+      { key: "tired", emoji: "😴", label: "مرهق" }
+    ];
+
+    const NAV_CONFIG = {
+      client: [
+        { id: "client-tracker", label: "المزاج والعادات", icon: "heart" },
+        { id: "client-sessions", label: "جلساتي والباقة", icon: "calendar" },
+        { id: "client-library", label: "المهام والمكتبة", icon: "book" }
+      ],
+      coach: [
+        { id: "coach-overview", label: "النظرة العامة والمواعيد", shortLabel: "المواعيد", icon: "dashboard" },
+        { id: "coach-clients", label: "إدارة العملاء والملاحظات", shortLabel: "العملاء", icon: "users" }
+      ]
+    };
+
+    const ICONS = {
+      heart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      calendar: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      book: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      dashboard: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,
+      users: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      pdf: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>`,
+      journal: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      audio: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      play: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      pause: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
+      whatsapp: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`
+    };
+
+    // Global App State
+    let state = StorageAdapter.load();
+    let selectedMoodKey = "calm";
+    let libraryFilter = "all";
+    let appointmentFilter = "all";
+    let clientSearch = "";
+    let activeAudio = { id: null, elapsed: 0, timer: null, audioCtx: null, osc: null, gain: null };
+
+    function save() {
+      StorageAdapter.save(state);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.innerHTML = `<span>✓</span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "all 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function openModal(title, subtitle, bodyHtml) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle || "";
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    // Audio soothing tone synthesizer (Web Audio API - no external audio files needed)
+    function stopActiveAudio() {
+      if (activeAudio.timer) {
+        clearInterval(activeAudio.timer);
+        activeAudio.timer = null;
+      }
+      try {
+        if (activeAudio.osc) {
+          activeAudio.osc.stop();
+          activeAudio.osc.disconnect();
+          activeAudio.osc = null;
+        }
+        if (activeAudio.audioCtx) {
+          activeAudio.audioCtx.close();
+          activeAudio.audioCtx = null;
+        }
+      } catch (e) {}
+      activeAudio.id = null;
+    }
+
+    function toggleAudio(resourceId, durationSec) {
+      if (activeAudio.id === resourceId) {
+        stopActiveAudio();
+        renderLibrary();
+        return;
+      }
+      stopActiveAudio();
+      activeAudio.id = resourceId;
+      activeAudio.elapsed = 0;
+
+      // Soft ambient drone (very gentle volume)
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 174; // Soothing low warm tone
+          gain.gain.value = 0.025;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          activeAudio.audioCtx = ctx;
+          activeAudio.osc = osc;
+          activeAudio.gain = gain;
+        }
+      } catch (e) {}
+
+      activeAudio.timer = setInterval(() => {
+        activeAudio.elapsed += 1;
+        if (activeAudio.elapsed >= durationSec) {
+          stopActiveAudio();
+          showToast("اكتمل تمرين الاسترخاء الصوتي");
+          renderLibrary();
+          return;
+        }
+        const timeEl = document.getElementById(`audio-elapsed-${resourceId}`);
+        const barEl = document.getElementById(`audio-bar-${resourceId}`);
+        if (timeEl) timeEl.textContent = formatTime(activeAudio.elapsed);
+        if (barEl) barEl.style.width = `${Math.min(100, (activeAudio.elapsed / durationSec) * 100)}%`;
+      }, 1000);
+
+      renderLibrary();
+    }
+
+    // Navigation & Role Switching
+    function getActiveTab() {
+      return state.activeRole === "client" ? state.activeClientTab : state.activeCoachTab;
+    }
+
+    function switchRole(role) {
+      stopActiveAudio();
+      state.activeRole = role;
+      save();
+      renderShell();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tabId) {
+      stopActiveAudio();
+      if (state.activeRole === "client") {
+        state.activeClientTab = tabId;
+      } else {
+        state.activeCoachTab = tabId;
+      }
+      save();
+      renderShell();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderShell() {
+      const isClient = state.activeRole === "client";
+      const activeTab = getActiveTab();
+
+      // Update role switcher buttons
+      document.querySelectorAll("[data-role]").forEach((btn) => {
+        const active = btn.dataset.role === state.activeRole;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      // Update profile card
+      document.getElementById("sidebarNavLabel").textContent = isClient ? "أقسام مساحة العميل" : "أقسام لوحة الكوتش";
+      document.getElementById("profileAvatar").textContent = isClient ? "س" : "ن";
+      document.getElementById("profileAvatar").classList.toggle("warm", !isClient);
+      document.getElementById("profileName").textContent = isClient ? "سلمى محمود" : "د. ندى الخطيب";
+      document.getElementById("profileRole").textContent = isClient ? "عميلة • باقة التوازن النفسي" : "أخصائية وكوتش نفسي";
+
+      // Sidebar Nav
+      const navItems = NAV_CONFIG[state.activeRole];
+      const pendingCount = state.appointments.filter((a) => a.status === "pending").length;
+      document.getElementById("sidebarNav").innerHTML = navItems.map((item) => `
+        <button class="nav-item ${item.id === activeTab ? "active" : ""}" data-tab="${item.id}" type="button">
+          ${ICONS[item.icon]}
+          <span>${item.label}</span>
+          ${item.id === "coach-overview" && pendingCount > 0 ? `<span class="nav-badge">${pendingCount}</span>` : ""}
+        </button>
+      `).join("");
+
+      // Bottom Mobile Nav
+      document.getElementById("bottomNav").innerHTML = navItems.map((item) => `
+        <button class="bottom-nav-btn ${item.id === activeTab ? "active" : ""}" data-tab="${item.id}" type="button">
+          ${ICONS[item.icon]}
+          <span>${item.shortLabel || item.label}</span>
+        </button>
+      `).join("");
+
+      // Bind nav buttons
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Show active section
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `view-${activeTab}`);
+      });
+
+      // Render active content
+      renderMoodTracker();
+      renderHabits();
+      renderClientSessions();
+      renderLibrary();
+      renderCoachOverview();
+      renderCoachClients();
+    }
+
+    // CLIENT 1: Mood Tracker
+    function renderMoodTracker() {
+      const grid = document.getElementById("moodOptions");
+      grid.innerHTML = MOODS.map((m) => `
+        <button type="button" class="mood-btn ${selectedMoodKey === m.key ? "selected" : ""}" data-mood="${m.key}" role="radio" aria-checked="${selectedMoodKey === m.key}">
+          <span class="mood-emoji">${m.emoji}</span>
+          <span class="mood-label">${m.label}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-mood]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedMoodKey = btn.dataset.mood;
+          renderMoodTracker();
+        });
+      });
+
+      const list = document.getElementById("moodHistoryList");
+      document.getElementById("moodCountLabel").textContent = `${state.moodLogs.length} تسجيل`;
+      if (!state.moodLogs.length) {
+        list.innerHTML = `<div class="empty-state">لم تسجلي أي مزاج بعد. ابدئي بتسجيل شعورك اليوم.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.moodLogs.slice(0, 5).map((log) => `
+        <div class="mood-log-item">
+          <div class="mood-log-emoji">${escapeHtml(log.emoji)}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="mood-log-meta">
+              <span class="mood-log-name">${escapeHtml(log.label)}</span>
+              <span class="mood-log-date">${escapeHtml(log.dateLabel)}</span>
+            </div>
+            ${log.note ? `<div class="mood-log-note">${escapeHtml(log.note)}</div>` : `<div class="mood-log-note" style="opacity:0.65;">بدون ملاحظة إضافية</div>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("saveMoodBtn").addEventListener("click", () => {
+      const mood = MOODS.find((m) => m.key === selectedMoodKey) || MOODS[0];
+      const noteInput = document.getElementById("moodNoteInput");
+      const note = noteInput.value.trim();
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+      const dateStr = now.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+      state.moodLogs.unshift({
+        id: "m_" + Date.now(),
+        moodKey: mood.key,
+        emoji: mood.emoji,
+        label: mood.label,
+        note,
+        dateLabel: `${dateStr} • ${timeStr}`
+      });
+      noteInput.value = "";
+      save();
+      renderMoodTracker();
+      showToast(`تم حفظ مزاجك اليوم (${mood.label})`);
+    });
+
+    // CLIENT 1: Habits Tracker
+    function renderHabits() {
+      const list = document.getElementById("habitList");
+      const done = state.habits.filter((h) => h.completed).length;
+      const total = state.habits.length || 1;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById("habitProgressText").textContent = `${pct}% (${done} من ${state.habits.length})`;
+      document.getElementById("habitProgressFill").style.width = `${pct}%`;
+
+      list.innerHTML = state.habits.map((h) => `
+        <div class="habit-item ${h.completed ? "completed" : ""}" data-habit-id="${h.id}" role="checkbox" aria-checked="${h.completed}" tabindex="0">
+          <div class="habit-check">${h.completed ? ICONS.check : ""}</div>
+          <div class="habit-text">
+            <div class="habit-title">${escapeHtml(h.title)}</div>
+            <div class="habit-meta">${escapeHtml(h.meta || "عادة يومية")}</div>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" data-delete-habit="${h.id}" aria-label="حذف العادة" style="padding:4px 8px;">✕</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-habit-id]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-delete-habit]")) return;
+          const item = state.habits.find((h) => h.id === el.dataset.habitId);
+          if (item) {
+            item.completed = !item.completed;
+            save();
+            renderHabits();
+          }
+        });
+      });
+
+      list.querySelectorAll("[data-delete-habit]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.habits = state.habits.filter((h) => h.id !== btn.dataset.deleteHabit);
+          save();
+          renderHabits();
+          showToast("تم حذف العادة");
+        });
+      });
+    }
+
+    document.getElementById("addHabitForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("newHabitInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.habits.push({
+        id: "h_" + Date.now(),
+        title,
+        meta: "مضافة من طرفك",
+        completed: false
+      });
+      input.value = "";
+      save();
+      renderHabits();
+      showToast("تمت إضافة العادة بنجاح");
+    });
+
+    // CLIENT 2: Sessions & Package Tracker
+    function renderClientSessions() {
+      const client = state.clients[0]; // Salma Mahmoud
+      const completed = client ? client.completedSessions : 2;
+      const total = client ? client.totalSessions : 4;
+      const remaining = Math.max(0, total - completed);
+      const pct = Math.min(100, Math.round((completed / Math.max(1, total)) * 100));
+
+      document.getElementById("packageCountText").textContent = `${completed} من ${total}`;
+      document.getElementById("packageRemainingNum").textContent = String(remaining);
+      document.getElementById("packageProgressFill").style.width = `${pct}%`;
+
+      const dotsEl = document.getElementById("packageDots");
+      dotsEl.innerHTML = Array.from({ length: total }).map((_, idx) => {
+        const cls = idx < completed ? "done" : idx === completed ? "next" : "";
+        return `<div class="session-dot ${cls}" title="الجلسة ${idx + 1}">${idx < completed ? "✓" : idx + 1}</div>`;
+      }).join("");
+
+      // Pre-fill reflection form
+      document.getElementById("refFeeling").value = state.reflection.feeling || "";
+      document.getElementById("refTopic").value = state.reflection.topic || "";
+      document.getElementById("refChallenges").value = state.reflection.challenges || "";
+      document.getElementById("reflectionSavedTag").textContent = state.reflection.savedAt
+        ? `آخر حفظ: ${state.reflection.savedAt}`
+        : "لم يُحفظ بعد";
+
+      // Past sessions for Salma
+      const pastList = document.getElementById("clientPastSessionsList");
+      const salmaPast = state.appointments.filter((a) => a.clientId === "c1" && a.status === "completed");
+      pastList.innerHTML = salmaPast.length
+        ? salmaPast.map((s) => `
+          <div class="appointment-row">
+            <div>
+              <div class="appointment-title">${escapeHtml(s.title)}</div>
+              <div class="appointment-meta"><span>${escapeHtml(s.date)} • ${escapeHtml(s.time)}</span></div>
+            </div>
+            <span class="tag tag-completed">مكتملة</span>
+          </div>
+        `).join("")
+        : `<div class="empty-state">لا توجد جلسات مكتملة بعد.</div>`;
+    }
+
+    document.getElementById("reflectionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const now = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+      state.reflection = {
+        feeling: document.getElementById("refFeeling").value.trim(),
+        topic: document.getElementById("refTopic").value.trim(),
+        challenges: document.getElementById("refChallenges").value.trim(),
+        savedAt: now
+      };
+      save();
+      renderClientSessions();
+      showToast("تم حفظ نموذج ما قبل الجلسة بنجاح");
+    });
+
+    document.getElementById("copyZoomBtn").addEventListener("click", () => {
+      const link = document.getElementById("zoomLinkText").textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast("تم نسخ رابط Zoom")).catch(() => fallbackCopy(link));
+      } else {
+        fallbackCopy(link);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      showToast("تم نسخ رابط Zoom");
+    }
+
+    document.getElementById("openZoomPreviewBtn").addEventListener("click", () => {
+      openModal(
+        "غرفة جلسة Zoom (معاينة تجريبية)",
+        "الأربعاء، 30 ديسمبر 2026 • 7:00 م",
+        `
+          <div style="background:var(--sage-50); border:1px solid var(--border-sage); padding:18px; border-radius:14px; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:8px;">🌿</div>
+            <p style="font-weight:700; color:var(--sage-700); margin-bottom:6px;">استعدي لجلستك في مكان هادئ ومريح</p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">الرابط التالي مخصص للعرض التجريبي؛ عند الربط الفعلي سيوجهك مباشرة إلى غرفة الاجتماع الخاصة بك.</p>
+            <div class="code-snippet" style="text-align:center;">https://zoom.us/j/842-9104-5532</div>
+          </div>
+        `
+      );
+    });
+
+    // CLIENT 3: Library & Homework
+    function renderLibrary() {
+      const grid = document.getElementById("libraryGrid");
+      const items = libraryFilter === "all"
+        ? state.library
+        : state.library.filter((r) => r.type === libraryFilter);
+
+      grid.innerHTML = items.map((r) => {
+        const isPlaying = activeAudio.id === r.id;
+        const iconHtml = ICONS[r.type] || ICONS.pdf;
+        let extraHtml = "";
+
+        if (r.type === "pdf") {
+          extraHtml = `<button class="btn btn-secondary btn-sm" data-open-pdf="${r.id}" type="button" style="width:100%; margin-top:auto;">فتح الدليل ومعاينته</button>`;
+        } else if (r.type === "journal") {
+          const val = state.journalAnswers[r.journalId] || "";
+          extraHtml = `
+            <div style="margin-top:auto;">
+              <textarea class="textarea" style="min-height:74px; font-size:0.85rem; margin-bottom:8px;" data-journal-input="${r.journalId}" placeholder="دوّني إجابتك هنا...">${escapeHtml(val)}</textarea>
+              <button class="btn btn-primary btn-sm" data-save-journal="${r.journalId}" type="button" style="width:100%;">حفظ التدوين</button>
+            </div>
+          `;
+        } else if (r.type === "audio") {
+          const pct = isPlaying ? Math.min(100, (activeAudio.elapsed / r.durationSec) * 100) : 0;
+          extraHtml = `
+            <div class="audio-player-bar" style="margin-top:auto;">
+              <button class="play-btn" type="button" data-toggle-audio="${r.id}" data-duration="${r.durationSec}" aria-label="${isPlaying ? "إيقاف" : "تشغيل"}">
+                ${isPlaying ? ICONS.pause : ICONS.play}
+              </button>
+              <div class="audio-meta">
+                <div class="audio-time">
+                  <span id="audio-elapsed-${r.id}">${isPlaying ? formatTime(activeAudio.elapsed) : "0:00"}</span>
+                  <span>${formatTime(r.durationSec)}</span>
+                </div>
+                <div class="progress-track" style="height:6px;">
+                  <div class="progress-fill" id="audio-bar-${r.id}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="card resource-card">
+            <div class="resource-top">
+              <div class="resource-icon ${r.type}">${iconHtml}</div>
+              <span class="tag tag-session">${escapeHtml(r.sessionTag)}</span>
+            </div>
+            <div>
+              <h3 class="card-title" style="font-size:1rem; margin-bottom:4px;">${escapeHtml(r.title)}</h3>
+              <p class="card-desc">${escapeHtml(r.desc)}</p>
+            </div>
+            <div style="font-size:0.78rem; color:var(--sage-600); font-weight:700;">${escapeHtml(r.meta)}</div>
+            ${extraHtml}
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-pdf]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.library.find((r) => r.id === btn.dataset.openPdf);
+          if (!item) return;
+          openModal(
+            item.title,
+            `${item.sessionTag} • ${item.meta}`,
+            `
+              <div style="background:var(--bg-warm); border:1px solid var(--border-soft); border-radius:14px; padding:18px; white-space:pre-line; line-height:1.8; font-size:0.95rem;">${escapeHtml(item.content)}</div>
+              <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn btn-primary btn-sm" type="button" onclick="showToast('تم تجهيز نسخة PDF للمعاينة'); closeModal();">تمت القراءة</button>
+              </div>
+            `
+          );
+        });
+      });
+
+      grid.querySelectorAll("[data-save-journal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const jId = btn.dataset.saveJournal;
+          const textarea = grid.querySelector(`[data-journal-input="${jId}"]`);
+          if (!textarea) return;
+          state.journalAnswers[jId] = textarea.value.trim();
+          save();
+          showToast("تم حفظ تدوينك الشخصي");
+        });
+      });
+
+      grid.querySelectorAll("[data-toggle-audio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleAudio(btn.dataset.toggleAudio, Number(btn.dataset.duration));
+        });
+      });
+    }
+
+    document.querySelectorAll("#libraryFilters .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#libraryFilters .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        libraryFilter = pill.dataset.filter;
+        renderLibrary();
+      });
+    });
+
+    // COACH 1: Overview & Appointments
+    function renderCoachOverview() {
+      const activeClientsCount = state.clients.length;
+      const upcomingCount = state.appointments.filter((a) => a.status === "confirmed" || a.status === "pending").length;
+      const confirmedRevenue = state.appointments
+        .filter((a) => a.status === "confirmed" || a.status === "completed")
+        .reduce((sum, a) => sum + Number(a.price || 0), 0);
+
+      document.getElementById("coachStatsGrid").innerHTML = `
+        <div class="card stat-card">
+          <div class="stat-icon">${ICONS.users}</div>
+          <div>
+            <div class="stat-label">العملاء النشطون</div>
+            <div class="stat-value">${activeClientsCount}</div>
+            <div class="stat-delta">جميع الباقات محدثة</div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon warm">${ICONS.calendar}</div>
+          <div>
+            <div class="stat-label">جلسات هذا الأسبوع القادمة</div>
+            <div class="stat-value">${upcomingCount}</div>
+            <div class="stat-delta">${state.appointments.filter((a) => a.status === "pending").length} بانتظار الدفع</div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">تقدير الإيرادات (مؤكد ومكتمل)</div>
+            <div class="stat-value">${confirmedRevenue.toLocaleString("en-US")} ج.م</div>
+            <div class="stat-delta">تحديث تلقائي مع التأكيد</div>
+          </div>
+        </div>
+      `;
+
+      const filtered = appointmentFilter === "all"
+        ? state.appointments
+        : state.appointments.filter((a) => a.status === appointmentFilter);
+
+      const list = document.getElementById("appointmentsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">لا توجد مواعيد مطابقة لهذا الفلتر.</div>`;
+        return;
+      }
+
+      const statusLabels = {
+        confirmed: { text: "مؤكد", cls: "tag-confirmed" },
+        pending: { text: "بانتظار الدفع", cls: "tag-pending" },
+        completed: { text: "مكتمل", cls: "tag-completed" }
+      };
+
+      list.innerHTML = filtered.map((a) => {
+        const st = statusLabels[a.status] || statusLabels.pending;
+        const waMsg = encodeURIComponent(`مرحباً ${a.clientName}، تذكير لطيف بموعد جلستنا (${a.title}) يوم ${a.date} الساعة ${a.time}.`);
+        const waUrl = `https://wa.me/${a.phone}?text=${waMsg}`;
+        const initials = a.clientName.trim().charAt(0);
+
+        return `
+          <div class="appointment-row">
+            <div class="appointment-main">
+              <div class="avatar">${escapeHtml(initials)}</div>
+              <div>
+                <div class="appointment-title">${escapeHtml(a.clientName)} <span class="tag ${st.cls}" style="margin-right:6px;">${st.text}</span></div>
+                <div class="appointment-meta">
+                  <span>${escapeHtml(a.title)}</span>
+                  <span>• ${escapeHtml(a.date)} (${escapeHtml(a.time)})</span>
+                  <span>• <strong>${a.price} ج.م</strong></span>
+                </div>
+              </div>
+            </div>
+            <div class="appointment-actions">
+              ${a.status === "pending" ? `<button class="btn btn-primary btn-sm" data-confirm-appt="${a.id}" type="button">تأكيد الدفع</button>` : ""}
+              ${a.status === "confirmed" ? `<button class="btn btn-secondary btn-sm" data-complete-appt="${a.id}" type="button">إتمام الجلسة</button>` : ""}
+              <a class="btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+                ${ICONS.whatsapp}
+                <span>واتساب</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-confirm-appt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const appt = state.appointments.find((a) => a.id === btn.dataset.confirmAppt);
+          if (appt) {
+            appt.status = "confirmed";
+            save();
+            renderShell();
+            showToast(`تم تأكيد موعد ${appt.clientName}`);
+          }
+        });
+      });
+
+      list.querySelectorAll("[data-complete-appt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const appt = state.appointments.find((a) => a.id === btn.dataset.completeAppt);
+          if (appt) {
+            appt.status = "completed";
+            const client = state.clients.find((c) => c.id === appt.clientId);
+            if (client && client.completedSessions < client.totalSessions) {
+              client.completedSessions += 1;
+            }
+            save();
+            renderShell();
+            showToast(`تم إتمام جلسة ${appt.clientName} وتحديث رصيد الباقة`);
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll("#appointmentFilters .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#appointmentFilters .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        appointmentFilter = pill.dataset.status;
+        renderCoachOverview();
+      });
+    });
+
+    document.getElementById("openNewApptModalBtn").addEventListener("click", () => {
+      const options = state.clients.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      openModal(
+        "إضافة موعد جديد",
+        "أضيفي جلسة جديدة إلى جدول الأسبوع",
+        `
+          <form id="newApptForm">
+            <div class="form-group">
+              <label class="form-label" for="apptClientSelect">العميل</label>
+              <select id="apptClientSelect" class="select">${options}</select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="apptTitleInput">عنوان الجلسة</label>
+              <input id="apptTitleInput" class="input" required placeholder="مثال: جلسة متابعة أسبوعية" />
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="apptDateInput">التاريخ</label>
+                <input id="apptDateInput" class="input" required value="الأحد، 3 يناير 2027" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apptTimeInput">الوقت</label>
+                <input id="apptTimeInput" class="input" required value="6:00 م" />
+              </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="apptPriceInput">الرسوم (ج.م)</label>
+                <input id="apptPriceInput" type="number" class="input" required value="900" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="apptStatusSelect">الحالة</label>
+                <select id="apptStatusSelect" class="select">
+                  <option value="pending">بانتظار الدفع</option>
+                  <option value="confirmed">مؤكد</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">إضافة الموعد</button>
+          </form>
+        `
+      );
+
+      document.getElementById("newApptForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const clientId = document.getElementById("apptClientSelect").value;
+        const client = state.clients.find((c) => c.id === clientId) || state.clients[0];
+        state.appointments.unshift({
+          id: "a_" + Date.now(),
+          clientId: client.id,
+          clientName: client.name,
+          phone: client.phone,
+          title: document.getElementById("apptTitleInput").value.trim(),
+          date: document.getElementById("apptDateInput").value.trim(),
+          time: document.getElementById("apptTimeInput").value.trim(),
+          price: Number(document.getElementById("apptPriceInput").value) || 0,
+          status: document.getElementById("apptStatusSelect").value
+        });
+        save();
+        closeModal();
+        renderShell();
+        showToast("تمت إضافة الموعد الجديد بنجاح");
+      });
+    });
+
+    // COACH 2: Client Management & Confidential Notes
+    function renderCoachClients() {
+      const grid = document.getElementById("coachClientsGrid");
+      const q = clientSearch.trim().toLowerCase();
+      const filtered = q
+        ? state.clients.filter((c) => c.name.toLowerCase().includes(q) || c.packageName.toLowerCase().includes(q))
+        : state.clients;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لم يتم العثور على عملاء مطابقين للبحث.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((c) => {
+        const remaining = Math.max(0, c.totalSessions - c.completedSessions);
+        const pct = Math.round((c.completedSessions / Math.max(1, c.totalSessions)) * 100);
+        return `
+          <article class="card client-card" data-open-client="${c.id}">
+            <div class="client-card-top">
+              <div class="avatar warm">${escapeHtml(c.name.trim().charAt(0))}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:1rem;">${escapeHtml(c.name)}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(c.packageName)}</div>
+              </div>
+              <span class="tag tag-confidential">🔒 ${c.notes.length}</span>
+            </div>
+
+            <div class="progress-wrap" style="margin-bottom:12px;">
+              <div class="progress-top" style="font-size:0.8rem;">
+                <span>المكتمل: ${c.completedSessions} من ${c.totalSessions}</span>
+                <span>متبقي ${remaining}</span>
+              </div>
+              <div class="progress-track" style="height:8px;">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+              <div>📅 الجلسة القادمة: <strong>${escapeHtml(c.nextSession)}</strong></div>
+              <div style="margin-top:4px;">🌿 الحالة: ${escapeHtml(c.moodSnapshot)}</div>
+            </div>
+
+            <button class="btn btn-secondary btn-sm" type="button" style="width:100%;">فتح الملف والملاحظات الخاصة</button>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-client]").forEach((card) => {
+        card.addEventListener("click", () => openClientDetailModal(card.dataset.openClient));
+      });
+    }
+
+    function openClientDetailModal(clientId) {
+      const client = state.clients.find((c) => c.id === clientId);
+      if (!client) return;
+      const remaining = Math.max(0, client.totalSessions - client.completedSessions);
+
+      const notesHtml = client.notes.length
+        ? client.notes.map((n) => `
+          <div class="note-item">
+            <div class="note-item-date">🔒 ${escapeHtml(n.date)} • سري للكوتش فقط</div>
+            <div class="note-item-text">${escapeHtml(n.text)}</div>
+          </div>
+        `).join("")
+        : `<div class="empty-state" style="padding:14px;">لا توجد ملاحظات خاصة لهذا العميل بعد.</div>`;
+
+      openModal(
+        client.name,
+        `${client.packageName} • الجلسة القادمة: ${client.nextSession}`,
+        `
+          <div style="background:var(--sage-50); border:1px solid var(--border-sage); border-radius:14px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <div style="font-size:0.82rem; color:var(--sage-700); font-weight:700;">رصيد جلسات الباقة</div>
+              <div style="font-family:'Cairo',sans-serif; font-size:1.25rem; font-weight:700;">${client.completedSessions} مكتملة من أصل ${client.totalSessions} (متبقي ${remaining})</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="decSessionBtn" type="button">− تراجع</button>
+              <button class="btn btn-primary btn-sm" id="incSessionBtn" type="button">+ احتساب جلسة</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <h3 class="card-title" style="font-size:0.98rem;">ملاحظات الجلسات الخاصة</h3>
+            <span class="tag tag-confidential">🔒 سري للغاية — للكوتش فقط</span>
+          </div>
+
+          <div id="clientNotesContainer" style="margin-bottom:14px;">${notesHtml}</div>
+
+          <form id="addPrivateNoteForm">
+            <div class="form-group">
+              <label class="form-label" for="privateNoteInput">إضافة ملاحظة جديدة للعميل</label>
+              <textarea id="privateNoteInput" class="textarea" required placeholder="دوّني أبرز المحاور السرية والتوصيات للجلسة القادمة..."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">حفظ الملاحظة السرية</button>
+              <a class="btn-whatsapp" href="https://wa.me/${client.phone}" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>مراسلة واتساب</span></a>
+            </div>
+          </form>
+        `
+      );
+
+      document.getElementById("incSessionBtn").addEventListener("click", () => {
+        if (client.completedSessions < client.totalSessions) {
+          client.completedSessions += 1;
+          save();
+          renderShell();
+          openClientDetailModal(client.id);
+          showToast("تم احتساب جلسة إضافية من الباقة");
+        }
+      });
+
+      document.getElementById("decSessionBtn").addEventListener("click", () => {
+        if (client.completedSessions > 0) {
+          client.completedSessions -= 1;
+          save();
+          renderShell();
+          openClientDetailModal(client.id);
+          showToast("تم تعديل رصيد الجلسات");
+        }
+      });
+
+      document.getElementById("addPrivateNoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = document.getElementById("privateNoteInput").value.trim();
+        if (!text) return;
+        const today = new Date().toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+        client.notes.unshift({ id: "n_" + Date.now(), date: today, text });
+        save();
+        renderShell();
+        openClientDetailModal(client.id);
+        showToast("تم حفظ الملاحظة السرية بنجاح");
+      });
+    }
+
+    document.getElementById("clientSearchInput").addEventListener("input", (e) => {
+      clientSearch = e.target.value;
+      renderCoachClients();
+    });
+
+    // Storage / Supabase / Firebase Readiness Modal
+    document.getElementById("openStorageModalBtn").addEventListener("click", () => {
+      openModal(
+        "بنية التخزين والجاهزية للمزامنة",
+        "التطبيق يعمل حالياً عبر LocalStorage ومنظم للربط السريع مع Supabase أو Firebase",
+        `
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+            جميع بيانات المزاج، العادات، نماذج ما قبل الجلسة، المواعيد، والملاحظات السرية تمر عبر طبقة <strong>StorageAdapter</strong> موحدة في الكود:
+          </p>
+          <div class="code-snippet">const StorageAdapter = {
+  load()  // LocalStorage -> supabase.from('app_state').select()
+  save()  // LocalStorage -> supabase.from('app_state').upsert()
+  reset() // استعادة البيانات الافتراضية
+};</div>
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="exportJsonBtn" type="button">تصدير نسخة احتياطية JSON</button>
+            <button class="btn btn-secondary btn-sm" id="resetInsideModalBtn" type="button">إعادة ضبط البيانات</button>
+          </div>
+        `
+      );
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sakeena-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير النسخة الاحتياطية JSON");
+      });
+
+      document.getElementById("resetInsideModalBtn").addEventListener("click", () => {
+        state = StorageAdapter.reset();
+        closeModal();
+        renderShell();
+        showToast("تمت استعادة البيانات التجريبية بنجاح");
+      });
+    });
+
+    // Global Bindings
+    document.querySelectorAll("[data-role]").forEach((btn) => {
+      btn.addEventListener("click", () => switchRole(btn.dataset.role));
+    });
+
+    document.getElementById("btnResetDemoData").addEventListener("click", () => {
+      state = StorageAdapter.reset();
+      renderShell();
+      showToast("تمت استعادة البيانات التجريبية");
+    });
+
+    // Set formatted Arabic date
+    try {
+      const todayFormatted = new Date().toLocaleDateString("ar-EG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("todayDateLabel").textContent = todayFormatted;
+    } catch (e) {}
+
+    // Initial Render
+    renderShell();
+
+    /* Service worker: makes the installed app work offline. */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
