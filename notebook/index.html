@@ -617,6 +617,7 @@ button.hint{color:var(--accent);font-size:11.5px}
 .ram-qadr .hint{display:block;margin-bottom:7px}
 .sad-row{display:grid;grid-template-columns:1fr 92px 28px;gap:6px;align-items:center;margin-bottom:4px}
 .ram-back{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--accent);margin:-6px 0 14px}
+.ram-before{font-size:11.5px;color:var(--muted);line-height:1.6;margin:-8px 0 14px;padding-inline-start:2px}
 
 /* ---------- iOS add-to-home hint ---------- */
 .ios-hint{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px);
@@ -847,7 +848,7 @@ window.PLANNER_DATA = {
     ]
   },
 
-  version: '1.3.0'
+  version: '1.3.1'
 };
 
 </script>
@@ -2591,7 +2592,7 @@ function viewRamadan(){
     '<span class="hint">'+fmtShort(ramStart())+' – '+fmtShort(addD(ramEid(),-1))+'</span></div>';
 
   if(ui.ramOpen) return head + ramDayView(idx, ph, total);
-  return head + ramStatus(ph, total) + ramGrid(idx, total) + ramPlan() + (ph==='before'? '' : ramSadaqah());
+  return head + ramStatus(ph, total) + ramGrid(idx, total) + ramPlan() + ramSadaqah();
 }
 
 function ramGrid(idx, total){
@@ -2649,9 +2650,9 @@ function ramSadaqah(){
 
 function ramDayView(idx, ph, total){
   var k = ramKey(idx);
-  var rec = ramRec(k, ph!=='before');
-  if(!rec) return '<section class="card"><p class="empty">صفحة اليوم بتفتح أول يوم رمضان.</p>'+
-    '<button class="add" data-act="ram-back"><svg class="ic"><use href="#i-chev"/></svg> رجوع للشهر</button></section>';
+  /* صفحة اليوم بتفتح قبل رمضان كمان — العرض بسجل فاضي، والسجل الحقيقي بيتعمل أول ما تكتب أو تعلّم */
+  var rec = ramRec(k, false);
+  if(!rec) rec = { w:{}, water:0, q:'', ayah:'', hadith:'', dua:'', note:'' };
   var w = rec.w || {};
   var q = ramQuran();
   var chips = function(list){
@@ -2673,6 +2674,7 @@ function ramDayView(idx, ph, total){
       '<button class="icon-btn" data-act="ram-next" aria-label="اليوم اللي بعده"'+(idx>=total-1?' disabled':'')+'><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>'+
     '</div>'+
     '<button class="ram-back" data-act="ram-back"><svg class="ic ic-xs"><use href="#i-chev"/></svg> كل الشهر</button>'+
+    (ph==='before'? '<p class="ram-before">قبل رمضان — أي حاجة تكتبيها هنا بتتحفظ وبتظهر في يومها</p>' : '')+
     '<div class="ram-group"><h3>آية اليوم</h3>'+
       '<textarea class="area" rows="2" data-path="ramadan.days.'+k+'.ayah" placeholder="الآية اللي وقفتي عندها">'+esc(rec.ayah||'')+'</textarea></div>'+
     '<div class="ram-group"><h3>حديث اليوم</h3>'+
