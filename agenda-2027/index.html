@@ -54,6 +54,57 @@
         #FFF5F5 12px
       );
     }
+    /* ===== KPI cards that open their own page ===== */
+    .tap-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .tap-card:hover {
+      transform: translateY(-2px);
+      border-color: #FCD34D !important;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+    }
+    .tap-card:active { transform: translateY(0) scale(.995); }
+    .tap-card:focus-visible { outline: 2px solid #D97706; outline-offset: 2px; }
+    .tap-arrow {
+      position: absolute; top: 7px; left: 7px;
+      width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+      color: #94A3B8; transition: color .16s ease;
+    }
+    .tap-arrow svg { width: 14px; height: 14px; }
+    .tap-card:hover .tap-arrow { color: #D97706; }
+
+    /* ===== Money page (المصاريف والدخل) ===== */
+    .money-chip {
+      border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+      font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 11px;
+      transition: all .15s ease; cursor: pointer; white-space: nowrap;
+    }
+    .money-chip:hover { border-color: #FCD34D; }
+    .money-chip.active { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .money-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; padding: 11px 14px; border-bottom: 1px solid #F1F5F9;
+    }
+    .money-row:last-child { border-bottom: 0; }
+    .money-row .lbl { font-size: 12.5px; font-weight: 700; color: #0F172A; line-height: 1.45; }
+    .money-row .meta { font-size: 10.5px; color: #94A3B8; margin-top: 2px; line-height: 1.5; }
+    .money-amt {
+      font-family: 'Inter', 'Cairo', sans-serif; font-variant-numeric: tabular-nums;
+      font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .money-amt.in { color: #047857; }
+    .money-amt.out { color: #BE123C; }
+    .money-badge {
+      display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; background: #FEF3C7; color: #B45309; margin-inline-start: 5px;
+    }
+    .money-badge.due { background: #FFE4E6; color: #BE123C; }
+    .money-badge.ok { background: #D1FAE5; color: #047857; }
+    .money-bar { height: 9px; border-radius: 999px; background: #F1F5F9; overflow: hidden; display: flex; }
+    .money-bar span { display: block; height: 100%; }
+
     @media print {
       aside, header, #mobile-bottom-nav, #toast-container, .no-print {
         display: none !important;
@@ -966,7 +1017,8 @@ window.lucide = { createIcons: function(){
 
         <!-- KPI Cards -->
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between">
+          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between tap-card" role="button" tabindex="0" onclick="openCardCases()" aria-label="القضايا المتداولة — افتحي قائمة القضايا">
+            <span class="tap-arrow"><i data-lucide="chevron-left"></i></span>
             <div>
               <p class="text-xs font-semibold text-slate-500">القضايا المتداولة</p>
               <p id="kpi-active-cases" class="text-2xl lg:text-3xl font-extrabold text-navy-900 font-num mt-1">0</p>
@@ -977,7 +1029,8 @@ window.lucide = { createIcons: function(){
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between">
+          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between tap-card" role="button" tabindex="0" onclick="openCardUpcomingHearings()" aria-label="جلسات قادمة — افتحي قائمة الجلسات القريبة">
+            <span class="tap-arrow"><i data-lucide="chevron-left"></i></span>
             <div>
               <p class="text-xs font-semibold text-slate-500">جلسات قادمة (14 يوم)</p>
               <p id="kpi-upcoming-hearings" class="text-2xl lg:text-3xl font-extrabold text-navy-900 font-num mt-1">0</p>
@@ -988,7 +1041,8 @@ window.lucide = { createIcons: function(){
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between">
+          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between tap-card" role="button" tabindex="0" onclick="openCardDeadlines()" aria-label="مواعيد طعن نشطة — افتحي قائمة المواعيد">
+            <span class="tap-arrow"><i data-lucide="chevron-left"></i></span>
             <div>
               <p class="text-xs font-semibold text-slate-500">مواعيد طعن نشطة</p>
               <p id="kpi-deadlines" class="text-2xl lg:text-3xl font-extrabold text-rose-600 font-num mt-1">0</p>
@@ -999,7 +1053,8 @@ window.lucide = { createIcons: function(){
             </div>
           </div>
 
-          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between">
+          <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between tap-card" role="button" tabindex="0" onclick="openCardMoney()" aria-label="الأتعاب المتبقية — افتحي صفحة المصاريف والدخل">
+            <span class="tap-arrow"><i data-lucide="chevron-left"></i></span>
             <div>
               <p class="text-xs font-semibold text-slate-500">الأتعاب المتبقية</p>
               <p id="kpi-pending-fees" class="text-2xl lg:text-3xl font-extrabold text-emerald-700 font-num mt-1">0</p>
@@ -1154,6 +1209,7 @@ window.lucide = { createIcons: function(){
             </select>
             <select id="cases-filter-status" onchange="renderCases()" class="text-xs rounded-xl border border-slate-200 px-3 py-2 bg-white focus:border-gold-500 focus:outline-none">
               <option value="">كل الحالات</option>
+              <option value="__active">المتداولة (بدون المنتهية)</option>
               <option value="متداولة">متداولة</option>
               <option value="محجوزة للحكم">محجوزة للحكم</option>
               <option value="مؤجلة">مؤجلة</option>
@@ -1206,7 +1262,9 @@ window.lucide = { createIcons: function(){
         <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <button data-hfilter="upcoming" onclick="setHearingFilter('upcoming')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white">القادمة</button>
+            <button data-hfilter="next14" onclick="setHearingFilter('next14')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">خلال 14 يوم</button>
             <button data-hfilter="deadline" onclick="setHearingFilter('deadline')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">مواعيد الطعن</button>
+            <button data-hfilter="active-deadline" onclick="setHearingFilter('active-deadline')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">طعن نشط (حتمي)</button>
             <button data-hfilter="reserved" onclick="setHearingFilter('reserved')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">محجوزة للحكم</button>
             <button data-hfilter="past" onclick="setHearingFilter('past')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">السابقة / المنفّذة</button>
             <button data-hfilter="all" onclick="setHearingFilter('all')" class="h-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">الكل</button>
@@ -1365,6 +1423,13 @@ window.lucide = { createIcons: function(){
 
         <!-- Fees Panel -->
         <div id="office-panel-fees" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-500">ده القيد السريع. التحليل الكامل والدخل والمصاريف في صفحة لوحدها.</p>
+            <button onclick="switchTab('money')" class="text-xs font-bold text-gold-700 hover:underline flex items-center gap-1">
+              صفحة المصاريف والدخل
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="glass-card rounded-2xl p-4">
               <p class="text-xs font-semibold text-slate-500">إجمالي الأتعاب المتفق عليها</p>
@@ -1400,6 +1465,109 @@ window.lucide = { createIcons: function(){
               </table>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ============ 8. MONEY VIEW — المصاريف والدخل ============ -->
+      <section id="view-money" class="hidden space-y-5">
+        <div class="rounded-2xl bg-gradient-to-l from-navy-900 via-navy-800 to-slate-800 text-white p-5 relative overflow-hidden">
+          <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-gold-500/20 text-gold-300 border border-gold-400/30 px-2.5 py-1 rounded-full mb-2">
+                <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                حركة الفلوس على مكتبك
+              </span>
+              <h3 class="text-xl lg:text-2xl font-extrabold">المصاريف والدخل</h3>
+              <p class="text-sm text-slate-300 mt-1">كل اللي داخل وكل اللي خارج، مربوط بالقضايا والموكلين.</p>
+            </div>
+            <div class="relative z-10 flex flex-wrap gap-2 no-print">
+              <button onclick="openFeeModalPreset('أتعاب')" class="flex items-center gap-2 bg-gold-600 hover:bg-gold-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                دخل جديد
+              </button>
+              <button onclick="openFeeModalPreset('مصروفات')" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-white/15 transition">
+                <i data-lucide="plus" class="w-4 h-4 text-gold-400"></i>
+                مصروف جديد
+              </button>
+            </div>
+          </div>
+          <div class="relative z-10 mt-4 flex flex-wrap items-center gap-3 text-[11px] text-slate-300 no-print">
+            <button onclick="switchTab('dashboard')" class="font-bold text-gold-300 hover:text-gold-200 flex items-center gap-1">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              رجوع للوحة التحكم
+            </button>
+            <span class="w-px h-3 bg-white/20"></span>
+            <button onclick="window.print()" class="font-bold hover:text-white flex items-center gap-1">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              طباعة كشف الحساب
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">إجمالي الدخل المحصّل</p>
+            <p id="money-total-in" class="text-xl lg:text-2xl font-extrabold text-emerald-700 font-num mt-1">0 ج.م</p>
+            <p id="money-in-sub" class="text-[10px] text-slate-400 mt-1">0 قيد</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">إجمالي المصروفات</p>
+            <p id="money-total-out" class="text-xl lg:text-2xl font-extrabold text-rose-600 font-num mt-1">0 ج.م</p>
+            <p id="money-out-sub" class="text-[10px] text-slate-400 mt-1">0 قيد</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">صافي الدخل</p>
+            <p id="money-net" class="text-xl lg:text-2xl font-extrabold text-emerald-700 font-num mt-1">0 ج.م</p>
+            <p id="money-net-sub" class="text-[10px] text-slate-400 mt-1">دخل محصّل ناقص مصروفات مدفوعة</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <p class="text-[11px] font-semibold text-slate-500">متبقي عند الموكلين</p>
+            <p id="money-due" class="text-xl lg:text-2xl font-extrabold text-navy-900 font-num mt-1">0 ج.م</p>
+            <p id="money-due-sub" class="text-[10px] text-slate-400 mt-1">من إجمالي الأتعاب المتفق عليها</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-emerald-700">دخل محصّل <span id="money-in-pct" class="font-num">0%</span></span>
+            <span class="text-rose-600">مصروفات <span id="money-out-pct" class="font-num">0%</span></span>
+          </div>
+          <div class="money-bar"><span id="money-bar-in" style="background:#10B981;width:0%"></span><span id="money-bar-out" style="background:#FB7185;width:0%"></span></div>
+          <div class="space-y-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="money-chip active" data-mfilter="all" onclick="setMoneyFilter('all')">الكل</button>
+              <button class="money-chip" data-mfilter="in" onclick="setMoneyFilter('in')">دخل</button>
+              <button class="money-chip" data-mfilter="out" onclick="setMoneyFilter('out')">مصاريف</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="money-chip active" data-mperiod="all" onclick="setMoneyPeriod('all')">كل الفترات</button>
+              <button class="money-chip" data-mperiod="month" onclick="setMoneyPeriod('month')">الشهر الحالي</button>
+              <button class="money-chip" data-mperiod="year" onclick="setMoneyPeriod('year')">السنة الحالية</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <h4 class="font-extrabold text-navy-900 text-sm flex items-center gap-2">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-gold-600"></i>
+              كشف الحركة
+            </h4>
+            <span id="money-count" class="text-[11px] font-bold text-slate-400">0 قيد</span>
+          </div>
+          <div id="money-list"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+            <h4 class="font-extrabold text-navy-900 text-sm flex items-center gap-2">
+              <i data-lucide="users" class="w-4 h-4 text-gold-600"></i>
+              حسب الموكل
+            </h4>
+            <span class="text-[11px] font-bold text-slate-400">اللي دخل واللي لسه</span>
+          </div>
+          <div id="money-by-client"></div>
         </div>
       </section>
 
@@ -1763,6 +1931,8 @@ window.lucide = { createIcons: function(){
       calYear: 2027,
       calMonth: 0, // 0 = Jan
       selectedDate: '2027-01-05',
+      moneyFilter: 'all',
+      moneyPeriod: 'all',
       charts: { caseTypes: null, monthly: null }
     };
 
@@ -1900,6 +2070,7 @@ window.lucide = { createIcons: function(){
       hearings: 'رول الجلسات والقرارات',
       calculator: 'حاسبة مواعيد الطعن',
       office: 'الموكلون والمهام والأتعاب',
+      money: 'المصاريف والدخل',
       settings: 'النسخ الاحتياطي والإعدادات'
     };
 
@@ -1960,6 +2131,7 @@ window.lucide = { createIcons: function(){
       if (state.activeTab === 'hearings') renderHearings();
       if (state.activeTab === 'calculator') renderCalculatorSetup();
       if (state.activeTab === 'office') renderOffice();
+      if (state.activeTab === 'money') renderMoney();
       if (state.activeTab === 'settings') renderSettings();
       if (window.lucide) lucide.createIcons();
     }
@@ -2322,7 +2494,8 @@ window.lucide = { createIcons: function(){
 
       const filtered = data.cases.filter(c => {
         if (ft && c.type !== ft) return false;
-        if (fs && c.status !== fs) return false;
+        if (fs === '__active' && c.status === 'منتهية') return false;
+        if (fs && fs !== '__active' && c.status !== fs) return false;
         if (q) {
           const hay = `${c.number} ${c.year} ${c.court} ${c.circle} ${c.clientName} ${c.opponent} ${c.subject} ${c.lawyer}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2620,7 +2793,13 @@ window.lucide = { createIcons: function(){
       let list = [...data.hearings];
       const f = state.hearingFilter;
       if (f === 'upcoming') list = list.filter(h => !h.done);
+      if (f === 'next14') list = list.filter(h => {
+        if (h.done) return false;
+        const d = daysDiffFromToday(h.date);
+        return d !== null && d >= 0 && d <= 14;
+      });
       if (f === 'deadline') list = list.filter(h => h.kind === 'ميعاد طعن');
+      if (f === 'active-deadline') list = list.filter(h => !h.done && (h.kind === 'ميعاد طعن' || h.kind === 'حكم'));
       if (f === 'reserved') list = list.filter(h => h.kind === 'حكم');
       if (f === 'past') list = list.filter(h => h.done);
 
@@ -3216,9 +3395,10 @@ window.lucide = { createIcons: function(){
       }).join('');
     }
 
-    function openFeeModal(id = null) {
+    function openFeeModal(id = null, presetType = null) {
       const f = id ? data.fees.find(x => x.id === id) : null;
-      openModal(f ? 'تعديل القيد المالي' : 'تسجيل أتعاب أو مصروفات', `
+      const chosenType = f ? f.type : (presetType || 'أتعاب');
+      openModal(f ? 'تعديل القيد المالي' : (chosenType === 'مصروفات' ? 'تسجيل مصروف جديد' : 'تسجيل دخل جديد'), `
         <form onsubmit="saveFeeForm(event, '${f ? f.id : ''}')" class="space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">البيان / الوصف *</label>
@@ -3240,8 +3420,8 @@ window.lucide = { createIcons: function(){
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">النوع</label>
               <select name="type" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white">
-                <option value="أتعاب" ${f?.type === 'أتعاب' ? 'selected' : ''}>أتعاب محاماة</option>
-                <option value="مصروفات" ${f?.type === 'مصروفات' ? 'selected' : ''}>مصروفات / رسوم</option>
+                <option value="أتعاب" ${chosenType === 'أتعاب' ? 'selected' : ''}>أتعاب محاماة (دخل)</option>
+                <option value="مصروفات" ${chosenType === 'مصروفات' ? 'selected' : ''}>مصروفات / رسوم</option>
               </select>
             </div>
             <div>
@@ -3288,6 +3468,8 @@ window.lucide = { createIcons: function(){
       saveData();
       closeModal();
       renderOffice();
+      if (state.activeTab === 'money') renderMoney();
+      if (state.activeTab === 'dashboard') renderDashboard();
     }
 
     function deleteFee(id) {
@@ -3295,9 +3477,210 @@ window.lucide = { createIcons: function(){
         data.fees = data.fees.filter(x => x.id !== id);
         saveData();
         renderOffice();
+        if (state.activeTab === 'money') renderMoney();
+        if (state.activeTab === 'dashboard') renderDashboard();
         showToast('تم حذف القيد المالي', 'info');
       });
     }
+
+    /* ============================================================
+       7z. MONEY PAGE — المصاريف والدخل (opens from the dashboard KPI cards)
+       ============================================================ */
+    function openCardCases() {
+      switchTab('cases');
+      const q = document.getElementById('cases-search');
+      if (q) q.value = '';
+      const s = document.getElementById('cases-filter-status');
+      if (s) s.value = '__active';
+      renderCases();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCardUpcomingHearings() {
+      switchTab('hearings');
+      setHearingFilter('next14');
+    }
+
+    function openCardDeadlines() {
+      switchTab('hearings');
+      setHearingFilter('active-deadline');
+    }
+
+    function openCardMoney() {
+      switchTab('money');
+    }
+
+    function openFeeModalPreset(type) {
+      openFeeModal(null, type);
+    }
+
+    function setMoneyFilter(f) {
+      state.moneyFilter = f;
+      document.querySelectorAll('[data-mfilter]').forEach(b => b.classList.toggle('active', b.dataset.mfilter === f));
+      renderMoney();
+    }
+
+    function setMoneyPeriod(p) {
+      state.moneyPeriod = p;
+      document.querySelectorAll('[data-mperiod]').forEach(b => b.classList.toggle('active', b.dataset.mperiod === p));
+      renderMoney();
+    }
+
+    function pluralCount(n, one, two, few, many) {
+      if (n === 1) return one;
+      if (n === 2) return two;
+      if (n >= 3 && n <= 10) return `${n} ${few}`;
+      return `${n} ${many}`;
+    }
+
+    function moneyInPeriod(iso) {
+      const p = state.moneyPeriod;
+      if (p === 'all') return true;
+      const d = parseISO(iso);
+      if (!d || isNaN(d.getTime())) return false;
+      const now = new Date();
+      if (p === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      if (p === 'year') return d.getFullYear() === now.getFullYear();
+      return true;
+    }
+
+    function moneyStats() {
+      const fees = (data.fees || []).filter(f => moneyInPeriod(f.date));
+      const inc = fees.filter(f => f.type !== 'مصروفات');
+      const exp = fees.filter(f => f.type === 'مصروفات');
+      const sum = (arr, k) => arr.reduce((s, f) => s + (Number(f[k]) || 0), 0);
+      const inPaid = sum(inc, 'paid'), inTotal = sum(inc, 'total');
+      const outPaid = sum(exp, 'paid'), outTotal = sum(exp, 'total');
+      return {
+        fees: fees, inc: inc, exp: exp,
+        inPaid: inPaid, inTotal: inTotal, outPaid: outPaid, outTotal: outTotal,
+        net: inPaid - outPaid,
+        due: Math.max(0, inTotal - inPaid),
+        outDue: Math.max(0, outTotal - outPaid)
+      };
+    }
+
+    function moneyRowHtml(x) {
+      const c = x.caseId ? getCaseById(x.caseId) : null;
+      const isOut = x.type === 'مصروفات';
+      const total = Number(x.total) || 0;
+      const paid = Number(x.paid) || 0;
+      const due = Math.max(0, total - paid);
+      const badge = isOut
+        ? '<span class="money-badge">مصروف</span>'
+        : (due > 0
+          ? '<span class="money-badge due">متبقي ' + formatCurrency(due) + '</span>'
+          : (total > 0 ? '<span class="money-badge ok">مسدد</span>' : ''));
+      return `
+        <div class="money-row">
+          <div class="min-w-0 flex-1">
+            <p class="lbl">${esc(x.label)}${badge}</p>
+            <p class="meta">${esc(x.clientName || 'بدون موكل')}${c ? ` · قضية ${esc(c.number)}/${esc(c.year)}` : ''} · ${esc(formatArabicDate(x.date))}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="money-amt ${isOut ? 'out' : 'in'}">${isOut ? '−' : '+'} ${formatCurrency(paid)}</span>
+            <button onclick="openFeeModal('${x.id}')" class="p-1 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 no-print" title="تعديل">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="deleteFee('${x.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 no-print" title="حذف">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderMoney() {
+      const st = moneyStats();
+
+      document.getElementById('money-total-in').textContent = formatCurrency(st.inPaid);
+      document.getElementById('money-total-out').textContent = formatCurrency(st.outPaid);
+      document.getElementById('money-due').textContent = formatCurrency(st.due);
+
+      const netEl = document.getElementById('money-net');
+      netEl.textContent = (st.net < 0 ? '− ' : '') + formatCurrency(Math.abs(st.net));
+      netEl.className = 'text-xl lg:text-2xl font-extrabold font-num mt-1 ' + (st.net < 0 ? 'text-rose-600' : 'text-emerald-700');
+
+      document.getElementById('money-in-sub').textContent = pluralCount(st.inc.length, 'قيد دخل واحد', 'قيدان دخل', 'قيود دخل', 'قيد دخل');
+      document.getElementById('money-out-sub').textContent = st.outDue > 0
+        ? `${pluralCount(st.exp.length, 'قيد', 'قيدان', 'قيود', 'قيد')} · التزام متبقي ${formatCurrency(st.outDue)}`
+        : pluralCount(st.exp.length, 'قيد مصروف واحد', 'قيدا مصروف', 'قيود مصروف', 'قيد مصروف');
+      document.getElementById('money-net-sub').textContent = st.net < 0 ? 'المصاريف أكتر من الدخل في الفترة دي' : 'دخل محصّل ناقص مصروفات مدفوعة';
+      document.getElementById('money-due-sub').textContent = `من إجمالي أتعاب ${formatCurrency(st.inTotal)}`;
+
+      const tot = st.inPaid + st.outPaid;
+      const inPct = tot ? Math.round(st.inPaid / tot * 100) : 0;
+      document.getElementById('money-in-pct').textContent = inPct + '%';
+      document.getElementById('money-out-pct').textContent = (tot ? 100 - inPct : 0) + '%';
+      document.getElementById('money-bar-in').style.width = inPct + '%';
+      document.getElementById('money-bar-out').style.width = (tot ? 100 - inPct : 0) + '%';
+
+      const f = state.moneyFilter;
+      const rows = st.fees
+        .filter(x => f === 'all' || (f === 'in' ? x.type !== 'مصروفات' : x.type === 'مصروفات'))
+        .slice()
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      document.getElementById('money-count').textContent = pluralCount(rows.length, 'قيد واحد', 'قيدان', 'قيود', 'قيد');
+      const list = document.getElementById('money-list');
+      if (!rows.length) {
+        list.innerHTML = `<div class="py-10 text-center text-slate-400">
+          <i data-lucide="wallet" class="w-9 h-9 mx-auto mb-2 opacity-40"></i>
+          <p class="font-bold text-slate-600 text-sm">مفيش قيود مالية في الفترة دي</p>
+          <p class="text-[11px] mt-1">ابدئي بـ «دخل جديد» أو «مصروف جديد» فوق.</p>
+        </div>`;
+      } else {
+        list.innerHTML = rows.map(moneyRowHtml).join('');
+      }
+
+      const by = {};
+      st.fees.forEach(x => {
+        const k = x.clientName || 'بدون موكل';
+        if (!by[k]) by[k] = { inP: 0, outP: 0, due: 0, n: 0 };
+        const paid = Number(x.paid) || 0, total = Number(x.total) || 0;
+        by[k].n++;
+        if (x.type === 'مصروفات') { by[k].outP += paid; }
+        else { by[k].inP += paid; by[k].due += Math.max(0, total - paid); }
+      });
+      const entries = Object.entries(by).sort((a, b) => (b[1].inP + b[1].outP) - (a[1].inP + a[1].outP));
+      const bc = document.getElementById('money-by-client');
+      if (!entries.length) {
+        bc.innerHTML = `<div class="py-6 text-center text-[11px] text-slate-400">مفيش موكلين في الفترة دي.</div>`;
+      } else {
+        bc.innerHTML = entries.map(([name, v]) => `
+          <div class="money-row">
+            <div class="min-w-0 flex-1">
+              <p class="lbl">${esc(name)}</p>
+              <p class="meta">${pluralCount(v.n, 'قيد واحد', 'قيدان', 'قيود', 'قيد')} · داخل ${formatCurrency(v.inP)}${v.outP ? ' · مصروف ' + formatCurrency(v.outP) : ''}</p>
+            </div>
+            <span class="money-amt ${v.due > 0 ? 'out' : 'in'}">${v.due > 0 ? 'متبقي ' + formatCurrency(v.due) : 'مسدد'}</span>
+          </div>`).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* counts follow the real clock: re-render when the day turns or the app comes back */
+    let _kpiDay = todayISO();
+    setInterval(function () {
+      const d = todayISO();
+      if (d !== _kpiDay) {
+        _kpiDay = d;
+        if (state.activeTab === 'dashboard') renderDashboard();
+        if (state.activeTab === 'hearings') renderHearings();
+      }
+    }, 30000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (state.activeTab === 'dashboard') renderDashboard();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const t = e.target;
+      if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('tap-card')) {
+        e.preventDefault();
+        t.click();
+      }
+    });
 
     /* ============================================================
        7. SETTINGS, BACKUP, EXPORT / IMPORT
