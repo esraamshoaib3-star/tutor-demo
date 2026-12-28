@@ -3793,16 +3793,16 @@ function adsAnalyze(text) {
     const diff = Math.round(Math.abs(ratio - 1) * 100);
     if (ratio > 1.6) {
       x.rec = 'stop'; x.label = 'وقفه';
-      x.why = 'سعر الرسالة أغلى ' + diff + '% من متوسط إعلاناتك (' + Math.round(median) + ' ' + currency + ')';
+      x.why = 'سعر الرسالة أغلى ' + diff + '% من وسيط إعلاناتك (' + Math.round(median) + ' ' + currency + ')';
     } else if (ratio > 1.25) {
       x.rec = 'reduce'; x.label = 'قللي ميزانيته';
-      x.why = 'أغلى ' + diff + '% من المتوسط — جرّبي كرياتيف تاني أو قللي الميزانية';
+      x.why = 'أغلى ' + diff + '% من الوسيط — جرّبي كرياتيف تاني أو قللي الميزانية';
     } else if (ratio < 0.85) {
       x.rec = 'increase'; x.label = 'زودي ميزانيته';
-      x.why = 'أرخص ' + diff + '% من متوسط إعلاناتك — بيجيب رسائل بأقل تكلفة';
+      x.why = 'أرخص ' + diff + '% من وسيط إعلاناتك — بيجيب رسائل بأقل تكلفة';
     } else {
       x.rec = 'keep'; x.label = 'سيبه زي ما هو';
-      x.why = 'قريب من متوسطك (' + Math.round(median) + ' ' + currency + ')';
+      x.why = 'قريب من الوسيط (' + Math.round(median) + ' ' + currency + ')';
     }
   });
 
