@@ -1015,6 +1015,9 @@ window.lucide = { createIcons: function(){
           </div>
         </div>
 
+        <!-- Tomorrow strip -->
+        <div id="tomorrow-strip"></div>
+
         <!-- KPI Cards -->
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="glass-card rounded-2xl p-4 lg:p-5 flex items-center justify-between tap-card" role="button" tabindex="0" onclick="openCardCases()" aria-label="القضايا المتداولة — افتحي قائمة القضايا">
@@ -2267,7 +2270,182 @@ window.lucide = { createIcons: function(){
         holEl.innerHTML = `<span class="font-bold text-navy-900">${esc(nextHol.name)}</span><span class="font-num font-bold text-rose-600">${esc(nextHol.date)}</span>`;
       }
 
+      renderTomorrowStrip();
       renderDashboardCharts();
+    }
+
+    /* ---------- «بكرة» strip + one-day-before calendar reminder ---------- */
+    function tomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return toISO(d);
+    }
+
+    function icsEscape(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function icsFold(line) {
+      // fold to <=73 UTF-8 bytes per physical line, never splitting a character
+      const out = [];
+      let cur = '', bytes = 0;
+      for (const ch of line) {
+        const b = new TextEncoder().encode(ch).length;
+        if (bytes + b > 73) { out.push(cur); cur = ' ' + ch; bytes = 1 + b; }
+        else { cur += ch; bytes += b; }
+      }
+      out.push(cur);
+      return out.join('\r\n');
+    }
+
+    function icsUTC(d) {
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}00Z`;
+    }
+
+    function buildHearingICS(h) {
+      const c = getCaseById(h.caseId);
+      const parts = String(h.time || '09:30').split(':').map(Number);
+      const start = parseISO(h.date);
+      start.setHours(parts[0] || 9, parts[1] || 30, 0, 0);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+      const kind = h.kind || 'جلسة';
+      const caseNo = c ? `${c.number}/${c.year}` : '';
+      const summary = caseNo ? `${kind} — قضية ${caseNo}` : `${kind} قضائي`;
+      const location = c ? `${c.court}${h.room ? ' — ' + h.room : ''}` : (h.room || '');
+      const desc = [
+        c ? `الموكل: ${c.clientName}` : '',
+        c && c.opponent ? `الخصم: ${c.opponent}` : '',
+        h.notes ? `المطلوب: ${h.notes}` : '',
+        data.settings.officeName || ''
+      ].filter(Boolean).join('\n');
+
+      // her rule: a reminder one day before, at the same time of day
+      const dayBefore = new Date(start.getTime() - 24 * 60 * 60 * 1000);
+      let trigger;
+      if (dayBefore.getTime() > Date.now()) {
+        trigger = 'TRIGGER:-P1D';
+      } else {
+        // the session is less than a day away, so a -P1D alarm would already be past:
+        // fire tonight at 20:00, or an hour from now if it is already later than that
+        const tonight = new Date();
+        tonight.setHours(20, 0, 0, 0);
+        const at = tonight.getTime() > Date.now() ? tonight : new Date(Date.now() + 60 * 60 * 1000);
+        trigger = 'TRIGGER;VALUE=DATE-TIME:' + icsUTC(at);
+      }
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Agenda 2027//AR//AR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${h.id}-${h.date}@agenda-2027`,
+        `DTSTAMP:${icsUTC(new Date())}`,
+        `DTSTART:${icsUTC(start)}`,
+        `DTEND:${icsUTC(end)}`,
+        `SUMMARY:${icsEscape(summary)}`,
+        location ? `LOCATION:${icsEscape(location)}` : '',
+        desc ? `DESCRIPTION:${icsEscape(desc)}` : '',
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${icsEscape('تذكير: بكرة ' + summary)}`,
+        trigger,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean);
+      return lines.map(icsFold).join('\r\n') + '\r\n';
+    }
+
+    function downloadFile(text, filename, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    }
+
+    function addHearingReminder(id) {
+      const h = data.hearings.find(x => x.id === id);
+      if (!h) return;
+      const c = getCaseById(h.caseId);
+      const tag = c ? `${c.number}-${c.year}` : h.id;
+      downloadFile(buildHearingICS(h), `reminder-${tag}-${h.date}.ics`, 'text/calendar;charset=utf-8');
+      showToast('التذكير اتنزّل — افتحيه واختاري «إضافة للكالندر»');
+    }
+
+    function renderTomorrowStrip() {
+      const wrap = document.getElementById('tomorrow-strip');
+      if (!wrap) return;
+      const iso = tomorrowISO();
+      const items = data.hearings
+        .filter(h => !h.done && h.date === iso)
+        .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+
+      if (!items.length) {
+        const next = data.hearings
+          .filter(h => !h.done && h.date > iso)
+          .sort((a, b) => a.date.localeCompare(b.date))[0];
+        wrap.innerHTML = `
+          <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+              </span>
+              <p class="text-xs font-bold text-slate-600 truncate">مفيش جلسات ولا مواعيد بكرة${next ? ` — أقرب حاجة ${formatArabicDate(next.date)}` : ''}</p>
+            </div>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="rounded-2xl border border-gold-500/40 bg-gold-50/60 overflow-hidden">
+          <div class="px-4 py-3 flex items-center justify-between gap-2 border-b border-gold-500/25">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-gold-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="alarm-clock" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-sm font-extrabold text-navy-900 leading-tight">بكرة عندك ${pluralCount(items.length, 'موعد واحد', 'موعدين', 'مواعيد', 'موعد')}</p>
+                <p class="text-[10.5px] text-slate-500">${formatArabicDate(iso)}</p>
+              </div>
+            </div>
+            <button onclick="switchTab('hearings'); setHearingFilter('upcoming')" class="text-[11px] font-bold text-gold-700 hover:underline shrink-0">الرول كله</button>
+          </div>
+          <div>
+            ${items.map(h => {
+              const c = getCaseById(h.caseId);
+              const isDl = h.kind === 'ميعاد طعن' || h.kind === 'حكم';
+              return `
+                <div class="tomorrow-row px-4 py-2.5 flex items-center justify-between gap-3 border-b border-gold-500/15 last:border-b-0">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-bold text-navy-900 leading-snug">
+                      <span class="font-num text-gold-700">${esc(h.time || '09:30')}</span>
+                      <span class="text-slate-400"> · </span>${esc(h.kind || 'جلسة')}${c ? ` — قضية ${esc(c.number)}/${esc(c.year)}` : ''}${isDl ? '<span class="money-badge due">حتمي</span>' : ''}
+                    </p>
+                    <p class="text-[10.5px] text-slate-500 leading-snug">${c ? esc(c.court) : 'موعد قضائي عام'}${h.room ? ' · ' + esc(h.room) : ''}</p>
+                  </div>
+                  <button onclick="addHearingReminder('${h.id}')" class="shrink-0 flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white border border-gold-500/50 text-gold-800 hover:bg-gold-100" title="حطّه في كالندر الموبايل بتذكير قبلها بيوم">
+                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                    تذكير
+                  </button>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderDashboardCharts() {
@@ -2840,6 +3018,9 @@ window.lucide = { createIcons: function(){
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0 no-print">
               ${!h.done ? `<button onclick="openAdjournModal('${h.id}')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200">قرار / تأجيل</button>` : ''}
+              <button onclick="addHearingReminder('${h.id}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-gold-50 text-gold-800 border border-gold-500/40 hover:bg-gold-100" title="تذكير في كالندر الموبايل قبلها بيوم">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              </button>
               <button onclick="copyWhatsAppReminder('${h.id}')" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100" title="نسخ رسالة تذكير واتساب للموكل">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
               </button>
@@ -3017,12 +3198,33 @@ window.lucide = { createIcons: function(){
       });
     }
 
+    const ORG_WORDS = /(شركة|مؤسسة|مصنع|بنك|هيئة)/;
+
+    function clientGreeting(name) {
+      const n = String(name || '').trim();
+      if (!n) return 'حضرة الأستاذ/ة';
+      return ORG_WORDS.test(n) ? `السادة ${n}` : `الأستاذ/ة ${n}`;
+    }
+
+    function hearingLabel(kind) {
+      if (kind === 'جلسة') return 'الجلسة';
+      if (kind === 'حكم') return 'النطق بالحكم';
+      if (kind === 'ميعاد طعن') return 'الطعن';
+      return kind || 'الجلسة';
+    }
+
+    function buildClientMessage(h) {
+      const c = getCaseById(h.caseId);
+      return `تحية طيبة ${clientGreeting(c ? c.clientName : '')}،\n` +
+        `نحيطكم علماً بأن موعد ${hearingLabel(h.kind)} في قضيتكم رقم ${c ? c.number + '/' + c.year : ''} أمام ${c ? c.court : ''} ` +
+        `سيكون يوم ${formatArabicDate(h.date)} الساعة ${h.time || '09:30'}.\n` +
+        `${h.notes ? 'ملاحظات: ' + h.notes + '\n' : ''}${data.settings.officeName}`;
+    }
+
     function copyWhatsAppReminder(id) {
       const h = data.hearings.find(x => x.id === id);
       if (!h) return;
-      const c = getCaseById(h.caseId);
-      const msg = `تحية طيبة أستاذ/ة ${c ? c.clientName : ''}،\nنحيطكم علماً بأن موعد ${h.kind} في قضيتكم رقم ${c ? c.number + '/' + c.year : ''} أمام ${c ? c.court : ''} سيكون يوم ${formatArabicDate(h.date)} الساعة ${h.time || '09:30'}.\n${h.notes ? 'ملاحظات: ' + h.notes + '\n' : ''}${data.settings.officeName}`;
-      copyTextSafe(msg, 'تم نسخ رسالة تذكير واتساب للموكل');
+      copyTextSafe(buildClientMessage(h), 'تم نسخ رسالة تذكير واتساب للموكل');
     }
 
     /* ============================================================
