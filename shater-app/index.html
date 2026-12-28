@@ -97,9 +97,12 @@
       </div>
 
       <div class="flex items-end justify-between gap-3 pb-3 pt-1">
-        <div class="min-w-0">
+        <div class="min-w-0 flex items-start gap-2">
+          <button type="button" id="backBtn" class="hidden shrink-0 mt-0.5 w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 items-center justify-center"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+          <div class="min-w-0">
           <h2 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">المولّد الذكي</h2>
           <p id="pageSub" class="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 line-2">اكتب بوستات وإعلانات وسكريبتات وردود جاهزة لبراندك</p>
+          </div>
         </div>
         <div class="hidden sm:flex items-center gap-1.5 shrink-0">
           <select id="mobileBrandSelect" class="hidden"></select>
@@ -129,6 +132,8 @@
     <div class="w-40 h-40 rounded-full absolute -left-10 -bottom-16 bg-white/10"></div>
     <div class="w-24 h-24 rounded-full absolute -right-6 top-6 bg-white/10"></div>
   </div>
+
+  <div id="homeStatus" class="grid grid-cols-3 gap-2"></div>
 
   <div id="homeCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
@@ -756,6 +761,12 @@
 
 <!-- ============ PAGE: PLANS ============ -->
 <section id="page-plans" class="page hidden space-y-4 animate-fade">
+  <div class="seg p-1 rounded-2xl grid grid-cols-3 gap-1">
+    <button type="button" data-plansub="plans" class="plan-tab py-2.5 rounded-xl text-[11px] font-extrabold transition">الباقات</button>
+    <button type="button" data-plansub="mine" class="plan-tab py-2.5 rounded-xl text-[11px] font-extrabold transition">اشتراكي</button>
+    <button type="button" data-plansub="admin" class="plan-tab py-2.5 rounded-xl text-[11px] font-extrabold transition">الأكواد</button>
+  </div>
+  <div id="pl-plans" class="space-y-4">
   <div class="card rounded-2xl p-5 text-center space-y-3 bg-gradient-to-br from-white to-indigo-50/60">
     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">
       <i data-lucide="trending-up" class="w-3.5 h-3.5"></i><span>نموذج تحقيق الدخل</span>
@@ -787,6 +798,74 @@
         <div class="text-[11px] text-slate-300 font-semibold">إجمالي الدخل الشهري التقريبي</div>
         <div id="planRevenue" class="text-2xl font-extrabold text-emerald-400 tabular-nums mt-1">0</div>
         <div id="planYear" class="text-[11px] text-slate-400 mt-1 tabular-nums"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div id="pl-mine" class="hidden space-y-3">
+    <div class="card rounded-2xl p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900">اشتراكي</h3>
+        <span id="subBadge" class="text-[10px] font-extrabold px-2 py-1 rounded-lg bg-slate-100 text-slate-600">مجاني</span>
+      </div>
+      <div id="subStatus" class="text-[11px] text-slate-600 leading-relaxed"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+          <div class="text-[9px] font-bold text-slate-500">الباقة</div>
+          <div id="subPlan" class="text-[12px] font-extrabold text-slate-900 mt-0.5">—</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+          <div class="text-[9px] font-bold text-slate-500">باقي</div>
+          <div id="subDays" class="text-[12px] font-extrabold text-emerald-600 mt-0.5 tabular-nums">0 يوم</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rounded-2xl p-4 space-y-2.5">
+      <h4 class="text-[12px] font-extrabold text-slate-900">كود التفعيل</h4>
+      <p class="text-[10px] text-slate-500 leading-relaxed">ابعتي كود الجهاز ده على واتساب، وهيوصلك كود التفعيل بعد الدفع.</p>
+      <div class="flex items-center gap-2">
+        <div id="deviceCode" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[12px] font-extrabold text-slate-800 tabular-nums" dir="ltr"></div>
+        <button type="button" id="copyDevice" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-[10px] font-extrabold">نسخ</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="licInput" type="text" placeholder="الصقي كود التفعيل هنا" dir="ltr" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold text-left" />
+        <button type="button" id="licActivate" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold shrink-0">تفعيل</button>
+      </div>
+      <div id="licMsg" class="text-[11px] font-bold"></div>
+    </div>
+  </div>
+
+  <div id="pl-admin" class="hidden space-y-3">
+    <div id="adminGate" class="card rounded-2xl p-4 space-y-2.5">
+      <h3 class="text-sm font-extrabold text-slate-900">لوحة الأكواد</h3>
+      <p class="text-[10px] text-slate-500">بكلمة السر الإدارية.</p>
+      <div class="flex gap-2">
+        <input id="adminPass" type="password" placeholder="كلمة السر" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold" />
+        <button type="button" id="adminUnlock" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-[11px] font-extrabold shrink-0">دخول</button>
+      </div>
+      <div id="adminMsg" class="text-[11px] font-bold"></div>
+    </div>
+
+    <div id="adminPanel" class="hidden space-y-3">
+      <div class="card rounded-2xl p-4 space-y-2.5">
+        <h4 class="text-[12px] font-extrabold text-slate-900">توليد كود</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="licPlan" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold"></select>
+          <select id="licDays" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold">
+            <option value="30">30 يوم</option>
+            <option value="90">90 يوم</option>
+            <option value="365">365 يوم</option>
+          </select>
+        </div>
+        <input id="licDevice" type="text" placeholder="كود جهاز العميل (اختياري)" dir="ltr" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold text-left" />
+        <button type="button" id="licMake" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold">ولّدي كود</button>
+        <div id="licNew" class="text-[11px] font-bold text-emerald-700 break-all" dir="ltr"></div>
+      </div>
+      <div class="card rounded-2xl p-3.5 space-y-2">
+        <h4 class="text-[12px] font-extrabold text-slate-900">الأكواد اللي طلعتها</h4>
+        <div id="licList" class="space-y-2"></div>
       </div>
     </div>
   </div>
@@ -1533,6 +1612,133 @@ const DEFAULT_QUEUE = [
 ];
 
 /* =========================================================
+   OFFLINE LICENCE CODES
+   ========================================================= */
+const LIC_KEY = 'shater-pro-2027-key-9f3a';
+const LIC_PREFIX = 'SHATER';
+
+/* compact synchronous SHA-256 */
+function sha256(ascii) {
+  function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+  const maxWord = Math.pow(2, 32);
+  let result = '';
+  const words = [], asciiBitLength = ascii.length * 8;
+  let hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16);
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+
+function licSign(body) { return sha256(LIC_KEY + body + LIC_KEY).slice(0, 12).toUpperCase(); }
+
+function makeLicence(planId, days, deviceCode) {
+  const exp = new Date(Date.now() + days * 86400000);
+  const serial = Math.floor(Math.random() * 900000 + 100000);
+  const body = b64u(JSON.stringify({
+    p: planId,
+    x: exp.toISOString().slice(0, 10),
+    s: serial,
+    d: (deviceCode || '').toUpperCase()
+  }));
+  const code = LIC_PREFIX + '-' + body + '-' + licSign(body);
+  return { code, planId, expiry: exp.toISOString().slice(0, 10), serial, device: (deviceCode || '').toUpperCase(), createdAt: Date.now() };
+}
+
+function readLicence(code) {
+  const raw = String(code || '').trim().replace(/\s+/g, '');
+  const i1 = raw.indexOf('-');
+  const i2 = raw.lastIndexOf('-');
+  if (i1 < 0 || i2 <= i1) return { ok: false, reason: 'الصيغة غلط' };
+  const prefix = raw.slice(0, i1).toUpperCase();
+  const body = raw.slice(i1 + 1, i2);
+  const sig = raw.slice(i2 + 1).toUpperCase();
+  if (prefix !== LIC_PREFIX) return { ok: false, reason: 'الصيغة غلط' };
+  if (licSign(body) !== sig) return { ok: false, reason: 'الكود مش صحيح' };
+  let data;
+  try { data = JSON.parse(unb64u(body)); } catch (e) { return { ok: false, reason: 'الكود مش صحيح' }; }
+  const today = new Date().toISOString().slice(0, 10);
+  if (data.x < today) return { ok: false, reason: 'الكود منتهي' };
+  if (data.d && data.d !== state.deviceId) return { ok: false, reason: 'الكود مش بتاع الجهاز ده' };
+  return { ok: true, data, body };
+}
+
+function licDaysLeft() {
+  if (!state.sub || !state.sub.expiry) return 0;
+  const ms = new Date(state.sub.expiry + 'T23:59:59').getTime() - Date.now();
+  return Math.max(0, Math.ceil(ms / 86400000));
+}
+
+function licActive() { return !!(state.sub && state.sub.expiry && licDaysLeft() > 0); }
+
+function activateCode(code) {
+  const res = readLicence(code);
+  if (!res.ok) return res;
+  const plan = PRICING_PLANS.find(p => p.id === res.data.p) || PRICING_PLANS[1];
+  state.sub = {
+    planId: plan.id,
+    planName: plan.name,
+    expiry: res.data.x,
+    serial: res.data.s,
+    code: String(code).trim(),
+    activatedAt: Date.now(),
+    device: state.deviceId
+  };
+  const issued = (state.admin.codes || []).find(c => c.serial === res.data.s);
+  if (issued) issued.usedAt = Date.now();
+  save();
+  return { ok: true, planName: plan.name, expiry: res.data.x, days: licDaysLeft() };
+}
+
+/* =========================================================
    VARIETY ENGINE
    ========================================================= */
 const SESSION = { seed: Date.now() % 100000, pools: new Map(), last: new Map(), seen: new Set(), n: 0 };
@@ -2166,13 +2372,16 @@ let state = {
   genCount: 0,
   results: [],
   byTool: {},
+  deviceId: '',
+  sub: null,
+  admin: { passHash: null, codes: [] },
   anResult: null,
   video: { script: null, photos: [], structId: null, transition: 'fade', beat: true },
   ui: {
     page: 'generator', genTab: 'write', tool: 'post', tone: 'egyptian',
     anMode: 'competitor', rmTab: 'roadmap', toolTab: 'kanban', palette: 'calm',
     replyCat: 'all', replySearch: '', savedFilter: 'all', savedSearch: '',
-    billing: 'monthly', socialFilter: 'all'
+    billing: 'monthly', socialFilter: 'all', plansTab: 'plans'
   }
 };
 
@@ -2196,7 +2405,8 @@ function save() {
       replies: state.replies, hiddenReplies: state.hiddenReplies,
       kanban: state.kanban, socialAccounts: state.socialAccounts, socialQueue: state.socialQueue,
       roadmapDone: state.roadmapDone, opsList: state.opsList, saved: state.saved,
-      genCount: state.genCount, ui: state.ui
+      genCount: state.genCount, ui: state.ui,
+      deviceId: state.deviceId, sub: state.sub, admin: state.admin
     }));
   } catch (e) {}
 }
@@ -2235,6 +2445,9 @@ function load() {
     ['replies', 'hiddenReplies', 'kanban', 'socialAccounts', 'socialQueue', 'roadmapDone', 'opsList', 'saved'].forEach(k => {
       if (Array.isArray(p[k])) state[k] = p[k];
     });
+    if (typeof p.deviceId === 'string') state.deviceId = p.deviceId;
+    if (p.sub) state.sub = p.sub;
+    if (p.admin) state.admin = p.admin;
     if (typeof p.genCount === 'number') state.genCount = p.genCount;
     if (p.ui) Object.assign(state.ui, p.ui);
   } catch (e) {}
@@ -2292,8 +2505,8 @@ function paintIcons(root) {
 /* =========================================================
    NAVIGATION
    ========================================================= */
-const BOTTOM_NAV = ['home', 'generator', 'video', 'analyzer', 'tools'];
-const MORE_NAV = ['roadmap', 'brands', 'plans', 'saved'];
+const BOTTOM_NAV = ['home', 'saved', 'plans'];
+const MORE_NAV = ['roadmap', 'brands', 'tools'];
 
 function renderNav() {
   const side = document.getElementById('sideNav');
@@ -2307,12 +2520,10 @@ function renderNav() {
   const bottom = document.getElementById('bottomNav');
   bottom.innerHTML = BOTTOM_NAV.map(id => {
     const n = NAV.find(x => x.id === id);
+    const label = id === 'saved' ? 'المكتبة' : id === 'plans' ? 'اشتراكي' : n.label;
     const active = state.ui.page === id;
-    return `<button type="button" data-nav="${id}" class="flex flex-col items-center justify-center gap-0.5 transition ${
-      active ? 'text-indigo-600 font-extrabold' : 'text-slate-400 font-bold'
-    }"><i data-lucide="${n.icon}" class="w-5 h-5"></i><span class="text-[9px] leading-none">${n.label}</span></button>`;
-  }).join('') + `<button type="button" id="moreBtn" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
-    <i data-lucide="menu" class="w-5 h-5"></i><span class="text-[9px] leading-none">المزيد</span></button>`;
+    return `<button type="button" data-nav="${id}" class="flex flex-col items-center justify-center gap-0.5 transition ${active ? 'text-indigo-600 font-extrabold' : 'text-slate-400 font-bold'}"><i data-lucide="${n.icon}" class="w-5 h-5"></i><span class="text-[9px] leading-none">${label}</span></button>`;
+  }).join('');
 
   const more = document.getElementById('moreList');
   more.innerHTML = MORE_NAV.map(id => {
@@ -2328,12 +2539,14 @@ function applySub(page, sub) {
   if (page === 'generator' && TOOLS.some(t => t.id === sub)) setTool(sub);
   if (page === 'tools' && TOOL_TABS.some(t => t.id === sub)) state.ui.toolTab = sub;
   if (page === 'roadmap' && RM_TABS.some(t => t.id === sub)) state.ui.rmTab = sub;
+  if (page === 'plans' && ['mine', 'admin'].indexOf(sub) >= 0) state.ui.plansTab = sub;
 }
 
 function subOf(page) {
   if (page === 'generator') return state.ui.tool;
   if (page === 'tools') return state.ui.toolTab;
   if (page === 'roadmap') return state.ui.rmTab;
+  if (page === 'plans') return state.ui.plansTab === 'plans' ? '' : state.ui.plansTab;
   return '';
 }
 
@@ -2355,6 +2568,8 @@ function setPage(page, sub) {
   const toolObj = TOOLS.find(t => t.id === state.ui.tool);
   document.getElementById('pageTitle').textContent = (n.id === 'generator' && toolObj) ? toolObj.name : n.title;
   document.getElementById('pageSub').textContent = (n.id === 'generator' && toolObj) ? 'صفحة ' + toolObj.name + ' لوحدها — والنتايج بتتحفظ في المكتبة' : n.sub;
+  document.getElementById('backBtn').classList.toggle('hidden', n.id === 'home');
+  document.getElementById('backBtn').classList.toggle('flex', n.id !== 'home');
 
   const hash = '#/' + n.id + (subOf(n.id) ? '/' + subOf(n.id) : '');
   if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -2572,12 +2787,31 @@ function renderHome() {
       <i data-lucide="chevron-left" class="w-4 h-4 text-slate-300 shrink-0"></i>
     </button>`;
   }).join('');
+  const last = state.saved[0];
+  const subTxt = licActive() ? ('PRO · ' + licDaysLeft() + ' يوم') : 'مجاني';
+  document.getElementById('homeStatus').innerHTML = `
+    <button type="button" data-nav="saved" class="card rounded-xl p-2.5 text-right">
+      <div class="text-[9px] font-bold text-slate-400">آخر نتيجة</div>
+      <div class="text-[10px] font-extrabold text-slate-800 truncate mt-0.5">${last ? escapeHtml(last.title) : 'لسه'}</div>
+      <div class="text-[9px] font-bold text-slate-400 tabular-nums mt-0.5" dir="ltr">${last ? fmtDate(last.ts) : '—'}</div>
+    </button>
+    <button type="button" data-nav="saved" class="card rounded-xl p-2.5 text-right">
+      <div class="text-[9px] font-bold text-slate-400">المكتبة</div>
+      <div class="text-[13px] font-extrabold text-indigo-600 tabular-nums mt-0.5">${state.saved.length}</div>
+      <div class="text-[9px] font-bold text-slate-400 mt-0.5">نتيجة محفوظة</div>
+    </button>
+    <button type="button" data-nav="plans" class="card rounded-xl p-2.5 text-right">
+      <div class="text-[9px] font-bold text-slate-400">الاشتراك</div>
+      <div class="text-[11px] font-extrabold ${licActive() ? 'text-emerald-600' : 'text-slate-800'} mt-0.5">${subTxt}</div>
+      <div class="text-[9px] font-bold text-slate-400 mt-0.5">${licActive() ? 'ينتهي ' + state.sub.expiry : 'فعّلي كود'}</div>
+    </button>`;
   document.getElementById('homeToolCards').innerHTML = TOOLS.map(t => `
     <button type="button" data-nav="generator/${t.id}" class="card card-hover rounded-2xl p-3 flex items-center gap-2 text-right">
       <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="${t.icon}" class="w-4 h-4"></i></span>
       <span class="min-w-0"><span class="block text-[11px] font-extrabold text-slate-900 truncate">${t.name}</span>
       <span class="block text-[9px] text-slate-400 font-semibold truncate">${t.desc}</span></span>
     </button>`).join('');
+  paintIcons(document.getElementById('homeStatus'));
   paintIcons(document.getElementById('homeCards'));
   paintIcons(document.getElementById('homeToolCards'));
   paintIcons(document.getElementById('homeBrandLine'));
@@ -2969,7 +3203,51 @@ function renderSaved() {
   paintIcons(box);
 }
 
+function renderSub() {
+  const active = licActive();
+  document.getElementById('subBadge').textContent = active ? 'PRO' : 'مجاني';
+  document.getElementById('subBadge').className = 'text-[10px] font-extrabold px-2 py-1 rounded-lg ' + (active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600');
+  document.getElementById('subStatus').textContent = active
+    ? 'الاشتراك شغال على الجهاز ده. الكود مربوط بالجهاز، مش هيشتغل على جهاز تاني.'
+    : 'مفيش اشتراك شغال. ابعتي كود الجهاز على واتساب، وهيوصلك كود تفعيل بعد الدفع.';
+  document.getElementById('subPlan').textContent = active ? (state.sub.planName || 'PRO') : '—';
+  document.getElementById('subDays').textContent = active ? (licDaysLeft() + ' يوم') : '0 يوم';
+  document.getElementById('deviceCode').textContent = state.deviceId || '';
+}
+
+function renderAdmin() {
+  const unlocked = !!state.adminOpen;
+  document.getElementById('adminGate').classList.toggle('hidden', unlocked);
+  document.getElementById('adminPanel').classList.toggle('hidden', !unlocked);
+  const sel = document.getElementById('licPlan');
+  if (sel && !sel.options.length) sel.innerHTML = PRICING_PLANS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  const list = document.getElementById('licList');
+  if (!list) return;
+  const codes = state.admin.codes || [];
+  list.innerHTML = codes.length ? codes.map(c => `
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-1">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[10px] font-extrabold text-slate-800">${escapeHtml((PRICING_PLANS.find(p => p.id === c.planId) || {}).name || c.planId)}</span>
+        <span class="text-[9px] font-bold text-slate-500 tabular-nums" dir="ltr">${c.expiry}</span>
+      </div>
+      <div class="text-[9px] font-mono text-slate-700 break-all" dir="ltr">${escapeHtml(c.code)}</div>
+      <div class="flex items-center justify-between">
+        <span class="text-[9px] font-bold ${c.usedAt ? 'text-emerald-600' : 'text-slate-400'}">${c.usedAt ? 'اتفعّل' : 'لسه'}</span>
+        <button type="button" data-copylic="${escapeHtml(c.code)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[9px] font-extrabold text-slate-700">نسخ</button>
+      </div>
+    </div>`).join('') : '<div class="text-[10px] text-slate-400 font-bold">لسه مفيش أكواد</div>';
+  paintIcons(list);
+}
+
 function renderPlans() {
+  const tab = state.ui.plansTab || 'plans';
+  document.querySelectorAll('.plan-tab').forEach(b => {
+    const on = b.dataset.plansub === tab;
+    b.className = 'plan-tab py-2.5 rounded-xl text-[11px] font-extrabold transition ' + (on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500');
+  });
+  ['plans', 'mine', 'admin'].forEach(t => document.getElementById('pl-' + t).classList.toggle('hidden', t !== tab));
+  renderSub();
+  renderAdmin();
   const yearly = state.ui.billing === 'yearly';
   document.getElementById('billMonthly').className = 'px-4 py-1.5 rounded-lg text-xs transition ' + (!yearly ? 'font-extrabold bg-white text-slate-900 shadow-sm' : 'font-bold text-slate-600');
   document.getElementById('billYearly').className = 'px-4 py-1.5 rounded-lg text-xs transition ' + (yearly ? 'font-extrabold bg-white text-slate-900 shadow-sm' : 'font-bold text-slate-600');
@@ -3341,7 +3619,50 @@ function bindEvents() {
     const el = sel => e.target.closest(sel);
 
     if (el('[data-nav]')) { setPage(el('[data-nav]').dataset.nav); hideMore(); return; }
+    if (el('#backBtn')) { setPage('home'); return; }
     if (el('#moreBtn')) { document.getElementById('moreSheet').classList.remove('hidden'); return; }
+    const psub = el('[data-plansub]');
+    if (psub) { setPage('plans/' + psub.dataset.plansub); return; }
+    if (el('#copyDevice')) { copyText(state.deviceId); return; }
+    if (el('#adminUnlock')) {
+      const pass = document.getElementById('adminPass').value;
+      const ok = sha256(pass + '|shater') === (state.admin.passHash || sha256('shater2027|shater'));
+      document.getElementById('adminMsg').textContent = ok ? '' : 'كلمة السر غلط';
+      document.getElementById('adminMsg').className = 'text-[11px] font-bold text-red-600';
+      if (ok) { state.adminOpen = true; document.getElementById('adminPass').value = ''; renderAdmin(); }
+      return;
+    }
+    if (el('#licMake')) {
+      const planId = document.getElementById('licPlan').value;
+      const days = Number(document.getElementById('licDays').value) || 30;
+      const dev = (document.getElementById('licDevice').value || '').trim().toUpperCase();
+      const lic = makeLicence(planId, days, dev);
+      state.admin.codes = [lic].concat(state.admin.codes || []);
+      save();
+      document.getElementById('licNew').textContent = lic.code;
+      document.getElementById('licDevice').value = '';
+      renderAdmin();
+      toast('اتولّد كود جديد');
+      return;
+    }
+    if (el('#licActivate')) {
+      const code = document.getElementById('licInput').value;
+      const res = activateCode(code);
+      const msg = document.getElementById('licMsg');
+      if (res.ok) {
+        msg.textContent = 'تم التفعيل: ' + res.planName + ' لحد ' + res.expiry + ' (' + res.days + ' يوم)';
+        msg.className = 'text-[11px] font-bold text-emerald-600';
+        document.getElementById('licInput').value = '';
+        renderSub(); renderHeaderBits(); paintIcons();
+        toast('الاشتراك اتفعّل');
+      } else {
+        msg.textContent = res.reason;
+        msg.className = 'text-[11px] font-bold text-red-600';
+      }
+      return;
+    }
+    const clic = el('[data-copylic]');
+    if (clic) { copyText(clic.dataset.copylic); return; }
     if (el('#moreClose') || el('#moreBackdrop')) { hideMore(); return; }
 
     const gentab = el('[data-gentab]');
@@ -3530,7 +3851,11 @@ function bindEvents() {
     if (el('#billMonthly')) { state.ui.billing = 'monthly'; renderPlans(); paintIcons(); return; }
     if (el('#billYearly')) { state.ui.billing = 'yearly'; renderPlans(); paintIcons(); return; }
     const pl = el('[data-plan]');
-    if (pl) { toast('نموذج عرض لباقة «' + pl.dataset.plan + '» — تُربط بـ Paymob أو إنستاباي عند الإطلاق'); return; }
+    if (pl) {
+      const msg = 'عايزة أشترك في شاطر — باقة ' + pl.dataset.plan + '. كود الجهاز: ' + state.deviceId;
+      window.open('https://wa.me/201068724181?text=' + encodeURIComponent(msg), '_blank');
+      return;
+    }
 
     if (el('#vidScriptBtn')) { runVideoScript(); return; }
     if (el('#vidPlayBtn')) { previewVideo(); return; }
@@ -3677,6 +4002,10 @@ function hideMore() {
    ========================================================= */
 function init() {
   load();
+  if (!state.deviceId) {
+    state.deviceId = 'DEV-' + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+    save();
+  }
   renderNav();
   document.getElementById('socDate').value = '2026-12-30T20:00';
 
