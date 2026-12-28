@@ -1,0 +1,19 @@
+{
+  "name": "سكينة | منصة الكوتشينج والاستشارات النفسية",
+  "short_name": "سكينة",
+  "description": "مساحة العميل ولوحة تحكم الكوتش: المزاج والعادات، الباقة والجلسات، المكتبة، المواعيد والملاحظات.",
+  "dir": "rtl",
+  "lang": "ar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F4",
+  "theme_color": "#6B8E78",
+  "categories": ["health", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
