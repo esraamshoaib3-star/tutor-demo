@@ -1,5 +1,5 @@
 /* شاطر AI — service worker: يخزّن التطبيق كله عشان يفتح أوفلاين. */
-const CACHE = 'shater-app-my7vbttx';
+const CACHE = 'shater-app-my7vhrs9';
 const ASSETS = [
   './',
   './index.html',
