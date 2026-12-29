@@ -1,5 +1,5 @@
 /* مفكرة 2027 — عامل الخدمة: التطبيق يفتح من غير إنترنت، وبيحدّث نفسه لوحده */
-var CACHE = 'mofakera-2027-v29';
+var CACHE = 'mofakera-2027-v30';
 var ASSETS = [
   './',
   './index.html',
