@@ -848,7 +848,7 @@ window.PLANNER_DATA = {
     ]
   },
 
-  version: '1.3.1'
+  version: '1.3.2'
 };
 
 </script>
@@ -2329,9 +2329,9 @@ function viewDay(){
     var items = state.routines[r] || [];
     return items.map(function(it, idx){
       var on = !!(rec.routine[r]||{})[it.id];
-      return '<div class="chk" data-act="routine-toggle" data-r="'+r+'" data-i="'+it.id+'" aria-pressed="'+(on?'true':'false')+'" role="button" tabindex="0">'+
-        '<button class="check" aria-pressed="'+(on?'true':'false')+'" tabindex="-1"><svg class="ic"><use href="#i-check"/></svg></button>'+
-        '<span>'+esc(it.t||'خطوة')+'</span>'+
+      return '<div class="step rstep'+(on?' done':'')+'">'+
+        '<button class="check" data-act="routine-toggle" data-r="'+r+'" data-i="'+it.id+'" aria-pressed="'+(on?'true':'false')+'" aria-label="تم"><svg class="ic"><use href="#i-check"/></svg></button>'+
+        ta('routines.'+r+'.'+idx+'.t', it.t, 'اسم الخطوة')+
         '<button class="mini-x" data-act="routine-del" data-r="'+r+'" data-i="'+idx+'" aria-label="امسحي"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>'+
       '</div>';
     }).join('') || '<p class="empty">مفيش خطوات.</p>';
