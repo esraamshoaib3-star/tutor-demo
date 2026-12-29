@@ -108,10 +108,17 @@
 
   var p = cached ? Promise.resolve(cached) : readAll().then(function(data){
     if(!Object.keys(data.ls).length && !data.imgs.length) return '';
-    var bytes = new TextEncoder().encode(JSON.stringify(data));
-    var bin = '';
-    for(var k=0;k<bytes.length;k+=0x8000){ bin += String.fromCharCode.apply(null, bytes.subarray(k, k+0x8000)); }
-    var b = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    var b = '';
+    try{
+      var bytes = new TextEncoder().encode(JSON.stringify(data));
+      var bin = '', CH2 = 0x1000;
+      for(var k=0;k<bytes.length;k+=CH2){ bin += String.fromCharCode.apply(null, bytes.subarray(k, k+CH2)); }
+      b = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    }catch(err){
+      st.textContent = 'مش قادرة أنقل البيانات تلقائيًا. افتحي اللينك الجديد وسجّلي المشكلة.';
+      try{ lnk.style.display='block'; }catch(e){}
+      return '';
+    }
     try{ sessionStorage.setItem('mig.pay', b); }catch(e){}
     return b;
   });
@@ -126,9 +133,10 @@
       st.textContent = 'بننقل بياناتك… ' + Math.round(100*i/total) + '%';
     }
     location.replace(NEW + '#mig=' + i + '.' + total + '.' + slice);
-  }).catch(function(){
+  }).catch(function(err){
     clearTimeout(slow);
-    location.replace(NEW);
+    st.textContent = 'حصلت مشكلة في النقل. افتحي اللينك الجديد وجربي تاني.';
+    try{ lnk.style.display='block'; }catch(e){}
   });
 })();
 </script>
