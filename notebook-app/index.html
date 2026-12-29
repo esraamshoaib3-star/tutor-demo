@@ -26,7 +26,8 @@
   var BUF = 'mig.buf.v1';
   var buf;
   try{
-    buf = total > 1 ? ((localStorage.getItem(BUF) || '') + slice) : slice;
+    /* أول دفعة دايمًا بتبدأ من نضيف: لو محاولة قديمة اتقطعت، بنرمي نصها */
+    buf = (i === 0) ? slice : ((localStorage.getItem(BUF) || '') + slice);
     if(total > 1) localStorage.setItem(BUF, buf);
   }catch(e){ buf = slice; }
 
@@ -931,7 +932,7 @@ window.PLANNER_DATA = {
     ]
   },
 
-  version: '1.4.0'
+  version: '1.4.1'
 };
 
 </script>
