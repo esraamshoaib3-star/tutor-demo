@@ -4002,7 +4002,7 @@ function renderAds() {
       </div>
       <div class="flex items-center justify-between gap-2 rounded-xl bg-indigo-50/70 px-2.5 py-2">
         <span class="text-[10px] font-extrabold text-slate-600">سقف سعر الرسالة: <span class="text-indigo-700 tabular-nums">${adsCap()} ${escapeHtml(rep.currency)}</span></span>
-        <span class="text-[9px] font-bold text-slate-500">${(n => n === 0 ? 'مفيش إعلان فوق السقف' : n === 1 ? 'إعلان واحد فوق السقف' : n + ' إعلانات فوق السقف')(rep.rows.filter(x => x.messages > 0 && x.cpm > adsCap()).length)}</span>
+        <span class="text-[9px] font-bold text-slate-500">${(n => n === 0 ? 'مفيش إعلان فوق السقف' : n === 1 ? 'إعلان واحد فوق السقف' : n === 2 ? 'إعلانين فوق السقف' : (n <= 10 ? n + ' إعلانات فوق السقف' : n + ' إعلان فوق السقف'))(rep.rows.filter(x => x.messages > 0 && x.cpm > adsCap()).length)}</span>
       </div>
       ${rep.bestAd ? `<div class="text-[10px] font-bold text-slate-500 leading-relaxed">أرخص إعلان: <span class="text-emerald-700">${escapeHtml(rep.bestAd)}</span>${rep.worstAd ? ' · أغلى إعلان: <span class="text-red-700">' + escapeHtml(rep.worstAd) + '</span>' : ''}</div>` : ''}
     </div>`;
